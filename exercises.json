@@ -14,7 +14,8 @@
     "required_tables": [
       "patients"
     ],
-    "limitations": "Gunakan seluruh master pasien. Sajikan distribusi terpisah untuk city, gender, insurance_type dengan nama dimensi persis seperti nama kolom. Tambahkan satu baris berdimensi 'total' dan kategori 'semua'."
+    "limitations": "Gunakan seluruh master pasien. Sajikan distribusi terpisah untuk city, gender, insurance_type dengan nama dimensi persis seperti nama kolom. Tambahkan satu baris berdimensi 'total' dan kategori 'semua'.",
+    "business_question_en": "How many patients are registered, and how are they distributed by city, gender, and insurance type?"
   },
   {
     "id": "KM-02",
@@ -33,7 +34,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Gunakan seluruh periode. Setiap appointment dihitung sekali dalam total dan sekali dalam kolom status yang sesuai."
+    "limitations": "Gunakan seluruh periode. Setiap appointment dihitung sekali dalam total dan sekali dalam kolom status yang sesuai.",
+    "business_question_en": "How many appointments are there in total, and how many have each status (completed, cancelled, rescheduled, and no_show)?"
   },
   {
     "id": "KM-03",
@@ -51,7 +53,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Hitung tiap persentase pada skala 0–100 dengan seluruh appointment sebagai penyebut. Bulatkan masing-masing ke dua desimal."
+    "limitations": "Hitung tiap persentase pada skala 0–100 dengan seluruh appointment sebagai penyebut. Bulatkan masing-masing ke dua desimal.",
+    "business_question_en": "What percentage of appointments were completed, cancelled, rescheduled, or missed?"
   },
   {
     "id": "KM-04",
@@ -68,7 +71,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Tampilkan bulan sebagai tanggal hari pertama. Gunakan seluruh status untuk total dan hanya 'completed' untuk kunjungan selesai."
+    "limitations": "Tampilkan bulan sebagai tanggal hari pertama. Gunakan seluruh status untuk total dan hanya 'completed' untuk kunjungan selesai.",
+    "business_question_en": "How do the numbers of appointments and completed visits change from month to month?"
   },
   {
     "id": "KM-05",
@@ -85,7 +89,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Gunakan tanggal hari pertama bulan. Jumlahkan fee seluruh status dan fee khusus completed secara terpisah. Isi nol bila sebulan tidak memiliki kunjungan selesai. Jelaskan di catatan mengapa fee tercatat tidak mengukur penerimaan atau laba bersih."
+    "limitations": "Gunakan tanggal hari pertama bulan. Jumlahkan fee seluruh status dan fee khusus completed secara terpisah. Isi nol bila sebulan tidak memiliki kunjungan selesai. Jelaskan di catatan mengapa fee tercatat tidak mengukur penerimaan atau laba bersih.",
+    "business_question_en": "How do recorded fees change from month to month? Explain why these fees alone cannot establish net revenue."
   },
   {
     "id": "KM-06",
@@ -102,7 +107,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Gabungkan seluruh minggu dan semua status. Nyatakan hari ISO dari 1 (Senin) sampai 7 (Minggu), dan jam sebagai bilangan bulat 0–23. Sertakan semua kombinasi yang seri pada volume tertinggi."
+    "limitations": "Gabungkan seluruh minggu dan semua status. Nyatakan hari ISO dari 1 (Senin) sampai 7 (Minggu), dan jam sebagai bilangan bulat 0–23. Sertakan semua kombinasi yang seri pada volume tertinggi.",
+    "business_question_en": "Which days of the week and hours of the day have the most appointments?"
   },
   {
     "id": "KM-07",
@@ -122,7 +128,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Cari puncak 'no_show' dan 'cancelled' secara terpisah. Penyebut adalah semua appointment pada kombinasi hari ISO (Senin=1) dan jam 0–23 sepanjang periode. Bandingkan rasio sebelum pembulatan, sertakan seluruh seri, lalu tampilkan persentase dua desimal."
+    "limitations": "Cari puncak 'no_show' dan 'cancelled' secara terpisah. Penyebut adalah semua appointment pada kombinasi hari ISO (Senin=1) dan jam 0–23 sepanjang periode. Bandingkan rasio sebelum pembulatan, sertakan seluruh seri, lalu tampilkan persentase dua desimal.",
+    "business_question_en": "Which day and hour combinations have the highest no-show or cancellation rates?"
   },
   {
     "id": "KM-08",
@@ -140,7 +147,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Hitung jumlah tiap status dan persentasenya terhadap seluruh appointment dengan metode pembayaran yang sama. Pakai semua periode dan bulatkan persentase ke dua desimal."
+    "limitations": "Hitung jumlah tiap status dan persentasenya terhadap seluruh appointment dengan metode pembayaran yang sama. Pakai semua periode dan bulatkan persentase ke dua desimal.",
+    "business_question_en": "How does the mix of appointment statuses vary by payment method?"
   },
   {
     "id": "KM-09",
@@ -159,7 +167,8 @@
       "patients",
       "appointments"
     ],
-    "limitations": "Kelompokkan berdasarkan kota di master pasien. Hitung semua appointment, pasien unik pemilik appointment, dan appointment berstatus completed selama seluruh periode."
+    "limitations": "Kelompokkan berdasarkan kota di master pasien. Hitung semua appointment, pasien unik pemilik appointment, dan appointment berstatus completed selama seluruh periode.",
+    "business_question_en": "How do appointment patterns vary by the city where patients live?"
   },
   {
     "id": "KM-10",
@@ -179,7 +188,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Hitung semua appointment sepanjang periode. Kembalikan semua dokter yang seri pada volume maksimum, beserta jumlah appointment untuk tiap status. Tampilkan ID dokter."
+    "limitations": "Hitung semua appointment sepanjang periode. Kembalikan semua dokter yang seri pada volume maksimum, beserta jumlah appointment untuk tiap status. Tampilkan ID dokter.",
+    "business_question_en": "Which doctors have the most appointments, and how do those appointments break down by status?"
   },
   {
     "id": "KM-11",
@@ -196,7 +206,8 @@
       "doctors",
       "appointments"
     ],
-    "limitations": "Definisikan kunjungan sebagai appointment berstatus completed sepanjang periode. Kembalikan semua spesialisasi yang seri pada nilai tertinggi."
+    "limitations": "Definisikan kunjungan sebagai appointment berstatus completed sepanjang periode. Kembalikan semua spesialisasi yang seri pada nilai tertinggi.",
+    "business_question_en": "Which specialties have the most visits?"
   },
   {
     "id": "KM-12",
@@ -216,7 +227,8 @@
       "appointments",
       "doctors"
     ],
-    "limitations": "Gunakan appointment completed dengan fee terisi. Bandingkan rata-rata dokter dan spesialisasi secara terpisah terhadap rata-rata seluruh kunjungan yang memenuhi filter, berbobot per appointment. Pilih selisih absolut minimal 10% sebelum pembulatan (ambang latihan). Gunakan label 'doctor_id' dan 'specialization', tampilkan selisih bertanda terhadap rata-rata klinik, bulatkan rata-rata dan selisih persen ke dua desimal."
+    "limitations": "Gunakan appointment completed dengan fee terisi. Bandingkan rata-rata dokter dan spesialisasi secara terpisah terhadap rata-rata seluruh kunjungan yang memenuhi filter, berbobot per appointment. Pilih selisih absolut minimal 10% sebelum pembulatan (ambang latihan). Gunakan label 'doctor_id' dan 'specialization', tampilkan selisih bertanda terhadap rata-rata klinik, bulatkan rata-rata dan selisih persen ke dua desimal.",
+    "business_question_en": "Do average fees differ substantially across doctors or specialties?"
   },
   {
     "id": "KM-13",
@@ -234,7 +246,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Pilih sepuluh keluhan dengan jumlah appointment tertinggi (semua status); jika seri, dahulukan teks complaint menurut urutan menaik. Sertakan jumlah completed dan no_show selama seluruh periode."
+    "limitations": "Pilih sepuluh keluhan dengan jumlah appointment tertinggi (semua status); jika seri, dahulukan teks complaint menurut urutan menaik. Sertakan jumlah completed dan no_show selama seluruh periode.",
+    "business_question_en": "How do appointment patterns vary among the most frequently reported complaints?"
   },
   {
     "id": "KM-14",
@@ -255,7 +268,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Gunakan seluruh appointment pada tahun kalender 2023 dan 2024. Tampilkan rentang tanggal teramati tiap tahun, volume, kunjungan completed, dan dua persentase terhadap seluruh appointment tahun tersebut (dua desimal). Perhatikan perbedaan cakupan tanggal saat menafsirkan tren."
+    "limitations": "Gunakan seluruh appointment pada tahun kalender 2023 dan 2024. Tampilkan rentang tanggal teramati tiap tahun, volume, kunjungan completed, dan dua persentase terhadap seluruh appointment tahun tersebut (dua desimal). Perhatikan perbedaan cakupan tanggal saat menafsirkan tren.",
+    "business_question_en": "How did appointment patterns change from 2023 to 2024?"
   },
   {
     "id": "KM-15",
@@ -275,7 +289,8 @@
       "patients",
       "appointments"
     ],
-    "limitations": "Gunakan seluruh master pasien, termasuk yang belum pernah berkunjung. Hitung pasien unik dan appointment completed per kota. Beri dua peringkat dengan DENSE_RANK menurun untuk mengetahui pemimpin masing-masing ukuran."
+    "limitations": "Gunakan seluruh master pasien, termasuk yang belum pernah berkunjung. Hitung pasien unik dan appointment completed per kota. Beri dua peringkat dengan DENSE_RANK menurun untuk mengetahui pemimpin masing-masing ukuran.",
+    "business_question_en": "Which cities account for the most patients and visits?"
   },
   {
     "id": "KM-16",
@@ -292,7 +307,8 @@
     "required_tables": [
       "patients"
     ],
-    "limitations": "Hitung pasien dari seluruh master. Gunakan seluruh pasien terdaftar sebagai penyebut dan nyatakan persentase pada skala 0–100 dengan dua desimal."
+    "limitations": "Hitung pasien dari seluruh master. Gunakan seluruh pasien terdaftar sebagai penyebut dan nyatakan persentase pada skala 0–100 dengan dua desimal.",
+    "business_question_en": "How are patients distributed by insurance_type?"
   },
   {
     "id": "KM-17",
@@ -309,7 +325,8 @@
     "required_tables": [
       "patients"
     ],
-    "limitations": "Hitung umur pada 31 Desember 2024 dari birth_year, yaitu tahun kelahiran yang disediakan pada lab publik. Gunakan label '0-17', '18-34', '35-54', '55+' dan 'tidak diketahui' bila tahun lahir kosong. Gunakan seluruh master pasien."
+    "limitations": "Hitung umur pada 31 Desember 2024 dari birth_year, yaitu tahun kelahiran yang disediakan pada lab publik. Gunakan label '0-17', '18-34', '35-54', '55+' dan 'tidak diketahui' bila tahun lahir kosong. Gunakan seluruh master pasien.",
+    "business_question_en": "How are patients distributed by gender and age group? Use the available year of birth to calculate age."
   },
   {
     "id": "KM-18",
@@ -327,7 +344,8 @@
       "patients",
       "appointments"
     ],
-    "limitations": "Pasien berulang memiliki sedikitnya dua appointment dari status apa pun selama seluruh periode. Penyebut mencakup seluruh pasien terdaftar, termasuk yang tidak memiliki appointment. Bulatkan persentase ke dua desimal."
+    "limitations": "Pasien berulang memiliki sedikitnya dua appointment dari status apa pun selama seluruh periode. Penyebut mencakup seluruh pasien terdaftar, termasuk yang tidak memiliki appointment. Bulatkan persentase ke dua desimal.",
+    "business_question_en": "What proportion of registered patients have more than one appointment?"
   },
   {
     "id": "KM-19",
@@ -343,7 +361,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Gunakan ID pasien yang tersedia di lab serta jumlah appointment completed sepanjang periode. Ambil sepuluh pasien; jika jumlah kunjungannya sama, dahulukan patient_id terkecil menurut urutan teks."
+    "limitations": "Gunakan ID pasien yang tersedia di lab serta jumlah appointment completed sepanjang periode. Ambil sepuluh pasien; jika jumlah kunjungannya sama, dahulukan patient_id terkecil menurut urutan teks.",
+    "business_question_en": "Which patients or patient groups visit most often? Aggregate by patient_id and disclose only the identifiers needed for the analysis."
   },
   {
     "id": "KM-20",
@@ -363,7 +382,8 @@
       "patients",
       "appointments"
     ],
-    "limitations": "Khusus completed, hitung kunjungan 'baru' jika tanggal kunjungan pada atau setelah registrasi dalam bulan kalender yang sama. 'bulan_lanjutan' adalah kunjungan pada bulan setelah bulan registrasi; 'sebelum_registrasi' menghitung tanggal kunjungan sebelum tanggal registrasi, termasuk dalam bulan yang sama. Tampilkan bulan sebagai tanggal hari pertama. Satu pasien dapat menyumbang beberapa kunjungan."
+    "limitations": "Khusus completed, hitung kunjungan 'baru' jika tanggal kunjungan pada atau setelah registrasi dalam bulan kalender yang sama. 'bulan_lanjutan' adalah kunjungan pada bulan setelah bulan registrasi; 'sebelum_registrasi' menghitung tanggal kunjungan sebelum tanggal registrasi, termasuk dalam bulan yang sama. Tampilkan bulan sebagai tanggal hari pertama. Satu pasien dapat menyumbang beberapa kunjungan.",
+    "business_question_en": "How do new patients' visit patterns vary when you compare their registration dates with their appointment dates?"
   },
   {
     "id": "KM-21",
@@ -383,7 +403,8 @@
       "patients",
       "appointments"
     ],
-    "limitations": "Gunakan seluruh periode dan hitung kunjungan completed per pasien terdaftar, termasuk pasien dengan nol kunjungan. Kelompokkan menurut kombinasi insurance_type dan city; bulatkan rata-rata ke dua desimal."
+    "limitations": "Gunakan seluruh periode dan hitung kunjungan completed per pasien terdaftar, termasuk pasien dengan nol kunjungan. Kelompokkan menurut kombinasi insurance_type dan city; bulatkan rata-rata ke dua desimal.",
+    "business_question_en": "How does visit frequency vary by insurance type or city?"
   },
   {
     "id": "KM-22",
@@ -400,7 +421,8 @@
     "required_tables": [
       "diagnoses"
     ],
-    "limitations": "Hitung seluruh baris diagnosis berdasarkan pasangan icd_code dan description. Kembalikan semua pasangan yang seri dengan jumlah tertinggi."
+    "limitations": "Hitung seluruh baris diagnosis berdasarkan pasangan icd_code dan description. Kembalikan semua pasangan yang seri dengan jumlah tertinggi.",
+    "business_question_en": "Which diagnoses and ICD codes appear most frequently?"
   },
   {
     "id": "KM-23",
@@ -417,7 +439,8 @@
     "required_tables": [
       "diagnoses"
     ],
-    "limitations": "Gunakan seluruh diagnosis. Hitung frekuensi dan persentase tiap severity terhadap jumlah baris diagnosis sepanjang periode, dengan dua desimal."
+    "limitations": "Gunakan seluruh diagnosis. Hitung frekuensi dan persentase tiap severity terhadap jumlah baris diagnosis sepanjang periode, dengan dua desimal.",
+    "business_question_en": "How are diagnoses distributed by severity?"
   },
   {
     "id": "KM-24",
@@ -434,7 +457,8 @@
     "required_tables": [
       "diagnoses"
     ],
-    "limitations": "Hitung baris yang memiliki follow_up_required = true untuk setiap pasangan kode dan deskripsi. Ambil semua pasangan dengan frekuensi tertinggi sepanjang periode."
+    "limitations": "Hitung baris yang memiliki follow_up_required = true untuk setiap pasangan kode dan deskripsi. Ambil semua pasangan dengan frekuensi tertinggi sepanjang periode.",
+    "business_question_en": "Which diagnoses most often require follow-up?"
   },
   {
     "id": "KM-25",
@@ -454,7 +478,8 @@
     "required_tables": [
       "diagnoses"
     ],
-    "limitations": "Gunakan seluruh diagnosis pada kombinasi icd_code, description, severity sebagai penyebut dan jumlah follow_up_required = true sebagai pembilang. Tampilkan persentase dua desimal."
+    "limitations": "Gunakan seluruh diagnosis pada kombinasi icd_code, description, severity sebagai penyebut dan jumlah follow_up_required = true sebagai pembilang. Tampilkan persentase dua desimal.",
+    "business_question_en": "How does the follow-up rate vary by diagnosis and severity?"
   },
   {
     "id": "KM-26",
@@ -474,7 +499,8 @@
       "appointments",
       "diagnoses"
     ],
-    "limitations": "Hubungkan diagnosis ke spesialisasi lewat appointment. Gunakan semua status dan hitung baris diagnosis per kode ICD serta persentasenya terhadap seluruh diagnosis dalam spesialisasi itu, dibulatkan ke dua desimal."
+    "limitations": "Hubungkan diagnosis ke spesialisasi lewat appointment. Gunakan semua status dan hitung baris diagnosis per kode ICD serta persentasenya terhadap seluruh diagnosis dalam spesialisasi itu, dibulatkan ke dua desimal.",
+    "business_question_en": "How does the mix of diagnoses vary by the doctor's specialty?"
   },
   {
     "id": "KM-27",
@@ -492,7 +518,8 @@
       "diagnoses",
       "appointments"
     ],
-    "limitations": "Pilih tiga kode ICD dengan jumlah diagnosis terbanyak sepanjang periode. Jika seri, dahulukan kode terkecil. Gunakan tanggal appointment (semua status) sebagai proksi waktu diagnosis. Tampilkan tanggal hari pertama setiap bulan yang ada pada tabel appointments, termasuk hitungan nol untuk kode terpilih yang tidak tercatat pada bulan tersebut."
+    "limitations": "Pilih tiga kode ICD dengan jumlah diagnosis terbanyak sepanjang periode. Jika seri, dahulukan kode terkecil. Gunakan tanggal appointment (semua status) sebagai proksi waktu diagnosis. Tampilkan tanggal hari pertama setiap bulan yang ada pada tabel appointments, termasuk hitungan nol untuk kode terpilih yang tidak tercatat pada bulan tersebut.",
+    "business_question_en": "How does the frequency of the leading diagnoses change over time?"
   },
   {
     "id": "KM-28",
@@ -511,7 +538,8 @@
       "diagnoses",
       "appointments"
     ],
-    "limitations": "Hitung appointment berbeda (DISTINCT appt_id) yang terkait tiap kode ICD, lalu hitung persentase menurut status dalam kode tersebut, dua desimal. Gunakan seluruh periode; satu appointment dapat berkontribusi ke lebih dari satu kode ICD."
+    "limitations": "Hitung appointment berbeda (DISTINCT appt_id) yang terkait tiap kode ICD, lalu hitung persentase menurut status dalam kode tersebut, dua desimal. Gunakan seluruh periode; satu appointment dapat berkontribusi ke lebih dari satu kode ICD.",
+    "business_question_en": "Does the mix of appointment statuses differ across diagnoses?"
   },
   {
     "id": "KM-29",
@@ -528,7 +556,8 @@
     "required_tables": [
       "prescriptions"
     ],
-    "limitations": "Seluruh periode resep. Hitung baris item dan jumlahkan quantity untuk setiap obat. Obat dengan item terbanyak dapat berbeda dari obat dengan quantity terbanyak."
+    "limitations": "Seluruh periode resep. Hitung baris item dan jumlahkan quantity untuk setiap obat. Obat dengan item terbanyak dapat berbeda dari obat dengan quantity terbanyak.",
+    "business_question_en": "Which medicines are prescribed most often, measured both by the number of prescription items and by the total quantity prescribed?"
   },
   {
     "id": "KM-30",
@@ -545,7 +574,8 @@
     "required_tables": [
       "prescriptions"
     ],
-    "limitations": "Gunakan seluruh item resep sebagai denominator. Laporkan persentase pada skala 0–100, dibulatkan dua desimal."
+    "limitations": "Gunakan seluruh item resep sebagai denominator. Laporkan persentase pada skala 0–100, dibulatkan dua desimal.",
+    "business_question_en": "How are prescription items distributed by route of administration?"
   },
   {
     "id": "KM-31",
@@ -562,7 +592,8 @@
     "required_tables": [
       "prescriptions"
     ],
-    "limitations": "Gunakan seluruh resep. Buat distribusi frekuensi untuk setiap nilai duration_days yang teramati pada masing-masing route. Angka adalah durasi tercatat pada item."
+    "limitations": "Gunakan seluruh resep. Buat distribusi frekuensi untuk setiap nilai duration_days yang teramati pada masing-masing route. Angka adalah durasi tercatat pada item.",
+    "business_question_en": "How does treatment duration (duration_days) vary by medicine or route of administration?"
   },
   {
     "id": "KM-32",
@@ -579,7 +610,8 @@
       "diagnoses",
       "prescriptions"
     ],
-    "limitations": "Pada seluruh periode, hitung baris item resep per kode ICD melalui diagnosis_id. Kembalikan semua kode yang seri pada jumlah tertinggi."
+    "limitations": "Pada seluruh periode, hitung baris item resep per kode ICD melalui diagnosis_id. Kembalikan semua kode yang seri pada jumlah tertinggi.",
+    "business_question_en": "Which diagnoses account for the most prescription items?"
   },
   {
     "id": "KM-33",
@@ -597,7 +629,8 @@
       "prescriptions",
       "appointments"
     ],
-    "limitations": "Gunakan semua diagnosis serta semua appointment lintas status sebagai dua denominator terpisah. Sertakan entitas tanpa resep sebagai nol. Hitung resep per appointment melalui diagnoses dan bulatkan kedua rata-rata ke dua desimal."
+    "limitations": "Gunakan semua diagnosis serta semua appointment lintas status sebagai dua denominator terpisah. Sertakan entitas tanpa resep sebagai nol. Hitung resep per appointment melalui diagnoses dan bulatkan kedua rata-rata ke dua desimal.",
+    "business_question_en": "What is the average number of prescription items per diagnosis and per appointment?"
   },
   {
     "id": "KM-34",
@@ -614,7 +647,8 @@
     "required_tables": [
       "prescriptions"
     ],
-    "limitations": "Untuk setiap obat, hitung Q1 dan Q3 kontinu pada seluruh item untuk masing-masing ukuran. Hitung nilai yang di bawah Q1−1,5×IQR atau di atas Q3+1,5×IQR secara terpisah. Tampilkan juga obat dengan nol pencilan. Aturan statistik ini tidak menilai ketepatan resep."
+    "limitations": "Untuk setiap obat, hitung Q1 dan Q3 kontinu pada seluruh item untuk masing-masing ukuran. Hitung nilai yang di bawah Q1−1,5×IQR atau di atas Q3+1,5×IQR secara terpisah. Tampilkan juga obat dengan nol pencilan. Aturan statistik ini tidak menilai ketepatan resep.",
+    "business_question_en": "Which medicines have outliers in quantity or duration_days?"
   },
   {
     "id": "KM-35",
@@ -634,7 +668,8 @@
       "diagnoses",
       "prescriptions"
     ],
-    "limitations": "Gunakan seluruh diagnosis, termasuk yang tanpa resep. Hitung diagnosis unik, jumlah item resep, dan rata-rata item per diagnosis (dua desimal) pada tiap kombinasi."
+    "limitations": "Gunakan seluruh diagnosis, termasuk yang tanpa resep. Hitung diagnosis unik, jumlah item resep, dan rata-rata item per diagnosis (dua desimal) pada tiap kombinasi.",
+    "business_question_en": "How do prescribing patterns vary by severity or by whether follow-up is required?"
   },
   {
     "id": "KM-36",
@@ -652,7 +687,8 @@
     "required_tables": [
       "prescriptions"
     ],
-    "limitations": "Kelompokkan seluruh item berdasarkan tahun kalender prescribed_date dan route yang teramati. Untuk membandingkan komposisi, bagi jumlah item route dengan total item tahun itu, dalam persen dua desimal. Cakupan bulan per tahun dapat berbeda."
+    "limitations": "Kelompokkan seluruh item berdasarkan tahun kalender prescribed_date dan route yang teramati. Untuk membandingkan komposisi, bagi jumlah item route dengan total item tahun itu, dalam persen dua desimal. Cakupan bulan per tahun dapat berbeda.",
+    "business_question_en": "How do prescribing patterns change from one period to the next?"
   },
   {
     "id": "KM-37",
@@ -669,7 +705,8 @@
     "required_tables": [
       "doctors"
     ],
-    "limitations": "Gunakan semua dokter pada master. Buat kelompok '0-4', '5-9', '10-19', '20+' tahun dan 'unknown' untuk pengalaman kosong."
+    "limitations": "Gunakan semua dokter pada master. Buat kelompok '0-4', '5-9', '10-19', '20+' tahun dan 'unknown' untuk pengalaman kosong.",
+    "business_question_en": "How are doctors distributed by specialty and years of experience?"
   },
   {
     "id": "KM-38",
@@ -688,7 +725,8 @@
       "doctors",
       "appointments"
     ],
-    "limitations": "Bandingkan '<10' dan '10+' tahun, abaikan pengalaman kosong. Hitung semua appointment lintas status per dokter termasuk dokter tanpa appointment, lalu ambil rata-rata antar dokter. Untuk fee, gunakan rata-rata per appointment completed pada kelompok, dalam IDR. Bulatkan kedua rata-rata dua desimal."
+    "limitations": "Bandingkan '<10' dan '10+' tahun, abaikan pengalaman kosong. Hitung semua appointment lintas status per dokter termasuk dokter tanpa appointment, lalu ambil rata-rata antar dokter. Untuk fee, gunakan rata-rata per appointment completed pada kelompok, dalam IDR. Bulatkan kedua rata-rata dua desimal.",
+    "business_question_en": "How do appointment volumes and fees differ for doctors with more experience?"
   },
   {
     "id": "KM-39",
@@ -704,7 +742,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Gunakan seluruh periode dan hanya status completed. Tampilkan ID dokter dan jumlah appointment selesai untuk semua dokter yang seri di posisi pertama."
+    "limitations": "Gunakan seluruh periode dan hanya status completed. Tampilkan ID dokter dan jumlah appointment selesai untuk semua dokter yang seri di posisi pertama.",
+    "business_question_en": "Which doctors have the most completed visits?"
   },
   {
     "id": "KM-40",
@@ -724,7 +763,8 @@
       "appointments",
       "diagnoses"
     ],
-    "limitations": "Ambil appointment completed sepanjang periode yang memiliki diagnosis. Dalam setiap pasangan spesialisasi dan kode ICD, hitung pasien unik serta diagnosis unik. Satu pasien dapat muncul di beberapa kelompok."
+    "limitations": "Ambil appointment completed sepanjang periode yang memiliki diagnosis. Dalam setiap pasangan spesialisasi dan kode ICD, hitung pasien unik serta diagnosis unik. Satu pasien dapat muncul di beberapa kelompok.",
+    "business_question_en": "How does the mix of patients and diagnoses vary by specialty?"
   },
   {
     "id": "KM-41",
@@ -743,7 +783,8 @@
       "doctors",
       "appointments"
     ],
-    "limitations": "Gunakan seluruh dokter dan appointment lintas status sepanjang periode. Tampilkan volume, persen terhadap total appointment, serta selisih bertanda (volume dokter dikurangi rata-rata volume seluruh dokter). Bulatkan persen dan selisih ke dua desimal. Volume terjadwal tidak mengukur kapasitas."
+    "limitations": "Gunakan seluruh dokter dan appointment lintas status sepanjang periode. Tampilkan volume, persen terhadap total appointment, serta selisih bertanda (volume dokter dikurangi rata-rata volume seluruh dokter). Bulatkan persen dan selisih ke dua desimal. Volume terjadwal tidak mengukur kapasitas.",
+    "business_question_en": "How evenly are appointments distributed among doctors?"
   },
   {
     "id": "KM-42",
@@ -762,7 +803,8 @@
       "doctors",
       "appointments"
     ],
-    "limitations": "Bandingkan hari tanggal setiap appointment (seluruh status) dengan schedule_days. Rentang menyertakan kedua ujung, daftar koma hanya memuat hari yang tertulis. Hitung appointment dalam dan di luar jadwal. Gunakan seluruh dokter dan abaikan appointment tanpa tanggal valid. Jadwal mingguan tidak menunjukkan slot atau jam kapasitas."
+    "limitations": "Bandingkan hari tanggal setiap appointment (seluruh status) dengan schedule_days. Rentang menyertakan kedua ujung, daftar koma hanya memuat hari yang tertulis. Hitung appointment dalam dan di luar jadwal. Gunakan seluruh dokter dan abaikan appointment tanpa tanggal valid. Jadwal mingguan tidak menunjukkan slot atau jam kapasitas.",
+    "business_question_en": "How do the days when doctors actually have appointments compare with their schedule_days? Only draw conclusions about utilization if capacity can be defined."
   },
   {
     "id": "KM-43",
@@ -777,7 +819,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Jumlahkan fee_idr pada appointment berstatus completed sepanjang periode. Nilainya merupakan fee tercatat. Data pembayaran aktual, biaya, dan laba tidak tersedia."
+    "limitations": "Jumlahkan fee_idr pada appointment berstatus completed sepanjang periode. Nilainya merupakan fee tercatat. Data pembayaran aktual, biaya, dan laba tidak tersedia.",
+    "business_question_en": "What is the total recorded fee for completed appointments?"
   },
   {
     "id": "KM-44",
@@ -797,7 +840,8 @@
       "patients",
       "doctors"
     ],
-    "limitations": "Buat empat rincian terpisah atas appointment completed sepanjang periode, dengan label dimension 'doctor_id', 'specialization', 'city', dan 'payment_method'. Gunakan kota pasien; segment berupa teks. Tiap rincian memuat jumlah appointment dan jumlah fee. Menjumlahkan keempat rincian sekaligus akan menggandakan fee."
+    "limitations": "Buat empat rincian terpisah atas appointment completed sepanjang periode, dengan label dimension 'doctor_id', 'specialization', 'city', dan 'payment_method'. Gunakan kota pasien; segment berupa teks. Tiap rincian memuat jumlah appointment dan jumlah fee. Menjumlahkan keempat rincian sekaligus akan menggandakan fee.",
+    "business_question_en": "How do recorded fees break down by doctor, specialty, patient city, and payment method?"
   },
   {
     "id": "KM-45",
@@ -812,7 +856,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Gunakan hanya appointment completed dengan fee_idr terisi pada seluruh periode. Laporkan rata-rata aritmetika fee tercatat per appointment dalam IDR, dibulatkan dua desimal."
+    "limitations": "Gunakan hanya appointment completed dengan fee_idr terisi pada seluruh periode. Laporkan rata-rata aritmetika fee tercatat per appointment dalam IDR, dibulatkan dua desimal.",
+    "business_question_en": "What is the average recorded fee per completed appointment?"
   },
   {
     "id": "KM-46",
@@ -831,7 +876,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Batasi ke appointment completed dengan fee_idr terisi pada seluruh periode. Hitung jumlah kunjungan dan fee minimum, rata-rata (dua desimal), serta maksimum dalam IDR. Perbandingan ini deskriptif."
+    "limitations": "Batasi ke appointment completed dengan fee_idr terisi pada seluruh periode. Hitung jumlah kunjungan dan fee minimum, rata-rata (dua desimal), serta maksimum dalam IDR. Perbandingan ini deskriptif.",
+    "business_question_en": "How do fee patterns vary by payment method?"
   },
   {
     "id": "KM-47",
@@ -848,7 +894,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Gunakan tanggal appointment completed pada seluruh periode. Keluarkan awal bulan bertipe DATE, jumlah fee_idr dan porsi fee bulan itu terhadap seluruh fee completed bertanggal, dalam persen dua desimal. Bulan yang tercatat sebagian tetap disertakan."
+    "limitations": "Gunakan tanggal appointment completed pada seluruh periode. Keluarkan awal bulan bertipe DATE, jumlah fee_idr dan porsi fee bulan itu terhadap seluruh fee completed bertanggal, dalam persen dua desimal. Bulan yang tercatat sebagian tetap disertakan.",
+    "business_question_en": "What share of the total recorded fees does each month contribute?"
   },
   {
     "id": "KM-48",
@@ -866,7 +913,8 @@
       "appointments",
       "doctors"
     ],
-    "limitations": "Definisikan segmen sebagai spesialisasi dengan minimal satu appointment completed sepanjang periode. Volume tinggi berarti jumlah completed di atas rata-rata volume antarsegmen; fee rendah berarti rata-rata fee segmen di bawah rata-rata seluruh appointment completed (tertimbang per kunjungan). Terapkan ambang pada angka belum dibulatkan, lalu tampilkan rata-rata fee dua desimal."
+    "limitations": "Definisikan segmen sebagai spesialisasi dengan minimal satu appointment completed sepanjang periode. Volume tinggi berarti jumlah completed di atas rata-rata volume antarsegmen; fee rendah berarti rata-rata fee segmen di bawah rata-rata seluruh appointment completed (tertimbang per kunjungan). Terapkan ambang pada angka belum dibulatkan, lalu tampilkan rata-rata fee dua desimal.",
+    "business_question_en": "Which segments combine high appointment volume with relatively low average fees? Limit the interpretation to volume and fees, since the data do not measure profitability."
   },
   {
     "id": "KM-49",
@@ -886,7 +934,8 @@
       "diagnoses",
       "prescriptions"
     ],
-    "limitations": "Audit seluruh baris anak. Gunakan label relationship 'tabel_anak.kolom' untuk kelima foreign key yang didokumentasikan. Hitung baris yang tidak memiliki induk, termasuk foreign key kosong; tampilkan juga hasil nol."
+    "limitations": "Audit seluruh baris anak. Gunakan label relationship 'tabel_anak.kolom' untuk kelima foreign key yang didokumentasikan. Hitung baris yang tidak memiliki induk, termasuk foreign key kosong; tampilkan juga hasil nol.",
+    "business_question_en": "Do all foreign keys in appointments, diagnoses, and prescriptions match a parent record, or are there orphan records?"
   },
   {
     "id": "KM-50",
@@ -906,7 +955,8 @@
       "diagnoses",
       "prescriptions"
     ],
-    "limitations": "Hitung baris duplikat di luar kemunculan pertama setiap primary ID yang terisi, pada semua tabel sepanjang periode. Gunakan nama tabel sebagai label dan sertakan hasil nol."
+    "limitations": "Hitung baris duplikat di luar kemunculan pertama setiap primary ID yang terisi, pada semua tabel sepanjang periode. Gunakan nama tabel sebagai label dan sertakan hasil nol.",
+    "business_question_en": "Are there any duplicate IDs?"
   },
   {
     "id": "KM-51",
@@ -926,7 +976,8 @@
       "diagnoses",
       "prescriptions"
     ],
-    "limitations": "Audit seluruh baris: patients.blood_type, patients.insurance_type, doctors.experience_years, appointments.appt_date, appointments.fee_idr, diagnoses.severity, diagnoses.follow_up_required, prescriptions.quantity dan prescriptions.duration_days. Gunakan label 'tabel.kolom'. Nilai NULL serta teks kosong setelah TRIM dihitung missing. Sertakan hasil nol."
+    "limitations": "Audit seluruh baris: patients.blood_type, patients.insurance_type, doctors.experience_years, appointments.appt_date, appointments.fee_idr, diagnoses.severity, diagnoses.follow_up_required, prescriptions.quantity dan prescriptions.duration_days. Gunakan label 'tabel.kolom'. Nilai NULL serta teks kosong setelah TRIM dihitung missing. Sertakan hasil nol.",
+    "business_question_en": "How many values are missing in each key column?"
   },
   {
     "id": "KM-52",
@@ -946,7 +997,8 @@
       "prescriptions",
       "patients"
     ],
-    "limitations": "Audit appointments.appt_date, prescriptions.prescribed_date dan patients.registration_date di seluruh data. Gunakan nama 'tabel.kolom' tanpa sufiks _raw sebagai field. Klasifikasikan bentuk teks _raw menjadi 'YYYY-MM-DD', 'DD/MM/YYYY', 'DD-MM-YYYY', 'missing' atau 'other'. Hitung jumlah baris dan jumlah yang kolom DATE hasil normalisasinya NULL."
+    "limitations": "Audit appointments.appt_date, prescriptions.prescribed_date dan patients.registration_date di seluruh data. Gunakan nama 'tabel.kolom' tanpa sufiks _raw sebagai field. Klasifikasikan bentuk teks _raw menjadi 'YYYY-MM-DD', 'DD/MM/YYYY', 'DD-MM-YYYY', 'missing' atau 'other'. Hitung jumlah baris dan jumlah yang kolom DATE hasil normalisasinya NULL.",
+    "business_question_en": "Are date formats consistent, and can the dates be parsed?"
   },
   {
     "id": "KM-53",
@@ -964,7 +1016,8 @@
       "doctors",
       "prescriptions"
     ],
-    "limitations": "Gunakan seluruh data dan label 'tabel.kolom'. Tandai fee_idr dan consultation_fee_idr negatif, quantity atau duration_days kurang dari atau sama dengan nol, serta experience_years negatif. Kosong tidak dihitung. Sertakan hasil nol. Ini adalah uji rentang dasar, bukan ambang klinis."
+    "limitations": "Gunakan seluruh data dan label 'tabel.kolom'. Tandai fee_idr dan consultation_fee_idr negatif, quantity atau duration_days kurang dari atau sama dengan nol, serta experience_years negatif. Kosong tidak dihitung. Sertakan hasil nol. Ini adalah uji rentang dasar, bukan ambang klinis.",
+    "business_question_en": "Are there any unusual values for fees, quantities, treatment duration, or years of experience?"
   },
   {
     "id": "KM-54",
@@ -982,7 +1035,8 @@
       "diagnoses",
       "appointments"
     ],
-    "limitations": "Gunakan semua baris resep. Hubungkan resep ke appointment melalui diagnosis, lalu klasifikasikan prescribed_date relatif terhadap appt_date: 'before', 'same_day', 'after', atau 'unknown' jika salah satu tanggal kosong. Waktu diagnosis tidak tersedia, sehingga selisih terhadap tanggal diagnosis tidak terukur."
+    "limitations": "Gunakan semua baris resep. Hubungkan resep ke appointment melalui diagnosis, lalu klasifikasikan prescribed_date relatif terhadap appt_date: 'before', 'same_day', 'after', atau 'unknown' jika salah satu tanggal kosong. Waktu diagnosis tidak tersedia, sehingga selisih terhadap tanggal diagnosis tidak terukur.",
+    "business_question_en": "Are there discrepancies among the appointment date, diagnosis date, and prescribed_date that warrant attention? Consider which dates are actually recorded."
   },
   {
     "id": "KM-55",
@@ -1002,7 +1056,8 @@
       "appointments",
       "prescriptions"
     ],
-    "limitations": "Kuantifikasi tiga batasan dalam satu baris: tanggal appointment minimum/maksimum (cakupan pengamatan), jumlah appointment selain completed dan jumlah fee_idr-nya (fee tercatat tidak membuktikan pembayaran), serta jumlah diagnosis_id dengan lebih dari satu item resep (risiko hitung ganda saat join). Data juga tidak mencatat kapasitas slot dan outcome terapi."
+    "limitations": "Kuantifikasi tiga batasan dalam satu baris: tanggal appointment minimum/maksimum (cakupan pengamatan), jumlah appointment selain completed dan jumlah fee_idr-nya (fee tercatat tidak membuktikan pembayaran), serta jumlah diagnosis_id dengan lebih dari satu item resep (risiko hitung ganda saat join). Data juga tidak mencatat kapasitas slot dan outcome terapi.",
+    "business_question_en": "What limitations of this dataset should decision-makers consider when using its KPIs?"
   },
   {
     "id": "KM-56",
@@ -1020,7 +1075,8 @@
       "patients",
       "appointments"
     ],
-    "limitations": "Gunakan semua pasien dan seluruh status pada periode data. Tampilkan jenis asuransi walaupun jumlah tanpa appointment nol. Hitung pasien satu kali."
+    "limitations": "Gunakan semua pasien dan seluruh status pada periode data. Tampilkan jenis asuransi walaupun jumlah tanpa appointment nol. Hitung pasien satu kali.",
+    "business_question_en": "For each insurance type, how many registered patients have never had an appointment?"
   },
   {
     "id": "KM-57",
@@ -1038,7 +1094,8 @@
       "patients",
       "appointments"
     ],
-    "limitations": "Gunakan seluruh periode. Gabungkan kunjungan pasien pada hari yang sama sebelum mengukur jeda. Setiap pasangan tanggal berurutan punya bobot sama. Gunakan median kontinu, dua desimal."
+    "limitations": "Gunakan seluruh periode. Gabungkan kunjungan pasien pada hari yang sama sebelum mengukur jeda. Setiap pasangan tanggal berurutan punya bobot sama. Gunakan median kontinu, dua desimal.",
+    "business_question_en": "For each patient city, what is the median number of days between consecutive dates on which a patient completed a visit?"
   },
   {
     "id": "KM-58",
@@ -1055,7 +1112,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Gunakan hanya pasien yang kunjungan selesai pertamanya terjadi minimal 30 hari sebelum tanggal appointment maksimum (semua status). Hitung kunjungan selesai berikutnya pada hari ke-1 hingga ke-30, inklusif. Bulatkan persen dua desimal."
+    "limitations": "Gunakan hanya pasien yang kunjungan selesai pertamanya terjadi minimal 30 hari sebelum tanggal appointment maksimum (semua status). Hitung kunjungan selesai berikutnya pada hari ke-1 hingga ke-30, inklusif. Bulatkan persen dua desimal.",
+    "business_question_en": "What percentage of patients return within 30 days of their first observed completed visit?"
   },
   {
     "id": "KM-59",
@@ -1072,7 +1130,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Hanya hitung appointment completed. Gunakan seluruh periode, satu pasien sebagai penyebut, dan bulatkan persen dua desimal."
+    "limitations": "Hanya hitung appointment completed. Gunakan seluruh periode, satu pasien sebagai penyebut, dan bulatkan persen dua desimal.",
+    "business_question_en": "Among patients with at least two completed appointments, how many saw the same doctor at every visit?"
   },
   {
     "id": "KM-60",
@@ -1089,7 +1148,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Tentukan kohort dari bulan completed pertama yang teramati. Tampilkan awal bulan bertipe DATE. Sertakan kohort hanya jika hari terakhir bulan berikutnya â‰¤ tanggal maksimum appointment semua status. Hitung setiap pasien paling banyak sekali per kohort."
+    "limitations": "Tentukan kohort dari bulan completed pertama yang teramati. Tampilkan awal bulan bertipe DATE. Sertakan kohort hanya jika hari terakhir bulan berikutnya â‰¤ tanggal maksimum appointment semua status. Hitung setiap pasien paling banyak sekali per kohort.",
+    "business_question_en": "For each cohort defined by the month of the first completed visit, how many patients returned in the next calendar month?"
   },
   {
     "id": "KM-61",
@@ -1106,7 +1166,8 @@
       "appointments",
       "doctors"
     ],
-    "limitations": "Hitung spesialisasi unik dari appointment completed sepanjang periode. Gunakan angka tepat, termasuk nilai di atas tiga. Keluarkan pasien tanpa kunjungan selesai."
+    "limitations": "Hitung spesialisasi unik dari appointment completed sepanjang periode. Gunakan angka tepat, termasuk nilai di atas tiga. Keluarkan pasien tanpa kunjungan selesai.",
+    "business_question_en": "How many patients visited exactly one specialty, exactly two, exactly three, and each higher number of distinct specialties?"
   },
   {
     "id": "KM-62",
@@ -1125,7 +1186,8 @@
       "appointments",
       "doctors"
     ],
-    "limitations": "Bandingkan fee_idr dan consultation_fee_idr untuk setiap appointment completed sepanjang periode. Abaikan pasangan yang salah satu nilainya kosong. Hitung kejadian, tanpa menyimpulkan diskon atau pembayaran."
+    "limitations": "Bandingkan fee_idr dan consultation_fee_idr untuk setiap appointment completed sepanjang periode. Abaikan pasangan yang salah satu nilainya kosong. Hitung kejadian, tanpa menyimpulkan diskon atau pembayaran.",
+    "business_question_en": "How many completed appointments had a recorded fee below, equal to, or above the doctor's consultation fee?"
   },
   {
     "id": "KM-63",
@@ -1143,7 +1205,8 @@
       "doctors",
       "appointments"
     ],
-    "limitations": "Gunakan semua status dan waktu persis pada seluruh periode. Satu slot ditentukan oleh dokter, tanggal, dan waktu. Hitung seluruh appointment di slot ganda, termasuk yang pertama. Hasil nol bila dokter tidak memiliki slot ganda."
+    "limitations": "Gunakan semua status dan waktu persis pada seluruh periode. Satu slot ditentukan oleh dokter, tanggal, dan waktu. Hitung seluruh appointment di slot ganda, termasuk yang pertama. Hasil nol bila dokter tidak memiliki slot ganda.",
+    "business_question_en": "How many doctor time slots contain more than one appointment for the same doctor on the same date and at the same time?"
   },
   {
     "id": "KM-64",
@@ -1160,7 +1223,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Buat kalender dari tanggal appointment paling awal sampai paling akhir, inklusif. Jangan perluas bulan pertama atau terakhir melewati batas tersebut. Semua status dihitung. Tampilkan awal bulan sebagai DATE."
+    "limitations": "Buat kalender dari tanggal appointment paling awal sampai paling akhir, inklusif. Jangan perluas bulan pertama atau terakhir melewati batas tersebut. Semua status dihitung. Tampilkan awal bulan sebagai DATE.",
+    "business_question_en": "How many days had no appointments in each month of the observed date range?"
   },
   {
     "id": "KM-65",
@@ -1177,7 +1241,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Gunakan tanggal maksimum appointment sebagai akhir periode. Tampilkan hari tanpa janji sebagai nol. Setiap total berjalan mencakup hari tersebut serta enam hari sebelumnya, termasuk hari sebelum 28 tanggal yang ditampilkan. Gunakan semua status."
+    "limitations": "Gunakan tanggal maksimum appointment sebagai akhir periode. Tampilkan hari tanpa janji sebagai nol. Setiap total berjalan mencakup hari tersebut serta enam hari sebelumnya, termasuk hari sebelum 28 tanggal yang ditampilkan. Gunakan semua status.",
+    "business_question_en": "How does the rolling seven-day appointment count change across the final 28 calendar days in the dataset?"
   },
   {
     "id": "KM-66",
@@ -1194,7 +1259,8 @@
     "required_tables": [
       "prescriptions"
     ],
-    "limitations": "Gunakan seluruh periode. Buang nama obat kosong dan duplikat diagnosisâ€“obat. Urutkan kedua nama secara alfabetis dalam pasangan. Pilih 10 berdasarkan jumlah diagnosis menurun, lalu obat_a dan obat_b menaik jika seri. Kesamaan pencatatan tidak menunjukkan interaksi medis."
+    "limitations": "Gunakan seluruh periode. Buang nama obat kosong dan duplikat diagnosisâ€“obat. Urutkan kedua nama secara alfabetis dalam pasangan. Pilih 10 berdasarkan jumlah diagnosis menurun, lalu obat_a dan obat_b menaik jika seri. Kesamaan pencatatan tidak menunjukkan interaksi medis.",
+    "business_question_en": "Which ten pairs of distinct medicines appear together most often for the same diagnosis?"
   },
   {
     "id": "KM-67",
@@ -1212,7 +1278,8 @@
       "diagnoses",
       "appointments"
     ],
-    "limitations": "Hubungkan resep ke diagnosis lalu appointment sepanjang periode, semua status. Setiap rx_id dihitung satu kali. Bandingkan dua ID dengan IS DISTINCT FROM agar satu nilai kosong dihitung berbeda dari nilai terisi."
+    "limitations": "Hubungkan resep ke diagnosis lalu appointment sepanjang periode, semua status. Setiap rx_id dihitung satu kali. Bandingkan dua ID dengan IS DISTINCT FROM agar satu nilai kosong dihitung berbeda dari nilai terisi.",
+    "business_question_en": "How many prescription items have a patient ID that differs from the patient ID on the linked appointment?"
   },
   {
     "id": "KM-68",
@@ -1230,7 +1297,8 @@
       "appointments",
       "diagnoses"
     ],
-    "limitations": "Syarat awal minimal satu diagnosis dengan follow_up_required = TRUE. Keluarkan kunjungan yang jendela 60 harinya melampaui tanggal appointment maksimum semua status. Cari kunjungan pada hari ke-1 sampai ke-60 inklusif. Persen dua desimal. Kunjungan berikutnya belum tentu tindak lanjut diagnosis awal."
+    "limitations": "Syarat awal minimal satu diagnosis dengan follow_up_required = TRUE. Keluarkan kunjungan yang jendela 60 harinya melampaui tanggal appointment maksimum semua status. Cari kunjungan pada hari ke-1 sampai ke-60 inklusif. Persen dua desimal. Kunjungan berikutnya belum tentu tindak lanjut diagnosis awal.",
+    "business_question_en": "How many completed visits flagged for follow-up were followed by another completed visit by the same patient within 60 days?"
   },
   {
     "id": "KM-69",
@@ -1247,7 +1315,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Gunakan semua appointment sepanjang periode, urutkan per pasien menurut appt_date, appt_time dan appt_id menaik. Keluarkan appointment terakhir tiap pasien. Hitung pasangan yang sama statusnya juga."
+    "limitations": "Gunakan semua appointment sepanjang periode, urutkan per pasien menurut appt_date, appt_time dan appt_id menaik. Keluarkan appointment terakhir tiap pasien. Hitung pasangan yang sama statusnya juga.",
+    "business_question_en": "Which pairs of statuses occur in consecutive appointments for the same patient, and how often does each pair occur?"
   },
   {
     "id": "KM-70",
@@ -1265,7 +1334,8 @@
       "diagnoses",
       "prescriptions"
     ],
-    "limitations": "Hitung nama obat unik melintasi semua diagnosis dari satu appt_id pada seluruh periode. Abaikan nama kosong. Pertahankan kunjungan selesai tanpa obat dalam kelompok nol."
+    "limitations": "Hitung nama obat unik melintasi semua diagnosis dari satu appt_id pada seluruh periode. Abaikan nama kosong. Pertahankan kunjungan selesai tanpa obat dalam kelompok nol.",
+    "business_question_en": "How are completed visits distributed by the number of distinct medicines recorded for each visit?"
   },
   {
     "id": "KM-71",
@@ -1285,7 +1355,8 @@
       "diagnoses",
       "prescriptions"
     ],
-    "limitations": "Kelompokkan menurut awal bulan tanggal appointment (DATE) di seluruh periode. Hitung setiap kunjungan sekali untuk tiap indikator. Resep harus tertaut lewat diagnosis kunjungan tersebut."
+    "limitations": "Kelompokkan menurut awal bulan tanggal appointment (DATE) di seluruh periode. Hitung setiap kunjungan sekali untuk tiap indikator. Resep harus tertaut lewat diagnosis kunjungan tersebut.",
+    "business_question_en": "For each month, how many completed visits have a recorded diagnosis, and how many have a linked prescription?"
   },
   {
     "id": "KM-72",
@@ -1301,7 +1372,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Satu hari-pasien adalah satu kombinasi patient_id dan appt_date yang memiliki kunjungan completed. Hitung pasangan tersebut sekali walaupun ada beberapa appointment dengan dokter yang sama."
+    "limitations": "Satu hari-pasien adalah satu kombinasi patient_id dan appt_date yang memiliki kunjungan completed. Hitung pasangan tersebut sekali walaupun ada beberapa appointment dengan dokter yang sama.",
+    "business_question_en": "On how many distinct patient-days did a patient complete visits with more than one doctor?"
   },
   {
     "id": "KM-73",
@@ -1320,7 +1392,8 @@
       "appointments",
       "doctors"
     ],
-    "limitations": "Gunakan semua status dan seluruh periode. Gunakan hari ISO ke-6 dan ke-7 sebagai akhir pekan. Penyebut adalah jumlah appointment spesialisasi tersebut. Bulatkan persen dua desimal."
+    "limitations": "Gunakan semua status dan seluruh periode. Gunakan hari ISO ke-6 dan ke-7 sebagai akhir pekan. Penyebut adalah jumlah appointment spesialisasi tersebut. Bulatkan persen dua desimal.",
+    "business_question_en": "For each specialty, what percentage of appointments took place on a Saturday or Sunday?"
   },
   {
     "id": "KM-74",
@@ -1337,7 +1410,8 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Pasien aktif memiliki minimal satu appointment completed dalam tahun kalender terkait. Gunakan appt_date dan hitung patient_id unik. Satu pasien dapat masuk ketiga kolom."
+    "limitations": "Pasien aktif memiliki minimal satu appointment completed dalam tahun kalender terkait. Gunakan appt_date dan hitung patient_id unik. Satu pasien dapat masuk ketiga kolom.",
+    "business_question_en": "How many patients were active in 2023, in 2024, and in both years?"
   },
   {
     "id": "KM-75",
@@ -1355,6 +1429,7 @@
     "required_tables": [
       "appointments"
     ],
-    "limitations": "Gunakan seluruh periode dan awal bulan bertipe DATE. Jika jumlah kunjungan seri, pilih doctor_id yang paling awal secara leksikografis. Bulatkan pangsa persen dua desimal dengan total kunjungan completed di bulan yang sama sebagai penyebut."
+    "limitations": "Gunakan seluruh periode dan awal bulan bertipe DATE. Jika jumlah kunjungan seri, pilih doctor_id yang paling awal secara leksikografis. Bulatkan pangsa persen dua desimal dengan total kunjungan completed di bulan yang sama sebagai penyebut.",
+    "business_question_en": "Which doctor had the most completed appointments each month, and what share of that month's completed visits did the doctor account for?"
   }
 ]
