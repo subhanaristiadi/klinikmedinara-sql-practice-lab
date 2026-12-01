@@ -1,0 +1,1360 @@
+[
+  {
+    "id": "KM-01",
+    "title": "Pasien terdaftar dan distribusi demografis",
+    "topic": "Executive & KPI",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa total pasien terdaftar dan bagaimana distribusinya menurut kota, gender, dan jenis asuransi?",
+    "analytical_grain": "Satu baris per kategori dalam setiap dimensi, ditambah total.",
+    "expected_output": [
+      "dimensi",
+      "kategori",
+      "jumlah_pasien"
+    ],
+    "required_tables": [
+      "patients"
+    ],
+    "limitations": "Gunakan seluruh master pasien. Sajikan distribusi terpisah untuk city, gender, insurance_type dengan nama dimensi persis seperti nama kolom. Tambahkan satu baris berdimensi 'total' dan kategori 'semua'."
+  },
+  {
+    "id": "KM-02",
+    "title": "Jumlah appointment menurut status",
+    "topic": "Executive & KPI",
+    "difficulty": "Beginner",
+    "business_question": "Berapa total appointment dan berapa yang completed, cancelled, rescheduled, serta no_show?",
+    "analytical_grain": "Satu baris untuk seluruh appointment.",
+    "expected_output": [
+      "total_appointment",
+      "completed",
+      "cancelled",
+      "rescheduled",
+      "no_show"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Gunakan seluruh periode. Setiap appointment dihitung sekali dalam total dan sekali dalam kolom status yang sesuai."
+  },
+  {
+    "id": "KM-03",
+    "title": "Persentase setiap status appointment",
+    "topic": "Executive & KPI",
+    "difficulty": "Beginner",
+    "business_question": "Berapa completion rate, cancellation rate, reschedule rate, dan no-show rate?",
+    "analytical_grain": "Satu baris untuk seluruh periode.",
+    "expected_output": [
+      "completion_pct",
+      "cancellation_pct",
+      "reschedule_pct",
+      "no_show_pct"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Hitung tiap persentase pada skala 0–100 dengan seluruh appointment sebagai penyebut. Bulatkan masing-masing ke dua desimal."
+  },
+  {
+    "id": "KM-04",
+    "title": "Appointment dan kunjungan selesai per bulan",
+    "topic": "Executive & KPI",
+    "difficulty": "Beginner",
+    "business_question": "Bagaimana tren jumlah appointment dan completed visits per bulan?",
+    "analytical_grain": "Satu baris per bulan appointment yang tercatat.",
+    "expected_output": [
+      "bulan",
+      "total_appointment",
+      "completed_visits"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Tampilkan bulan sebagai tanggal hari pertama. Gunakan seluruh status untuk total dan hanya 'completed' untuk kunjungan selesai."
+  },
+  {
+    "id": "KM-05",
+    "title": "Fee tercatat per bulan",
+    "topic": "Executive & KPI",
+    "difficulty": "Beginner",
+    "business_question": "Bagaimana tren fee tercatat per bulan? Jelaskan bahwa fee bukan otomatis revenue bersih.",
+    "analytical_grain": "Satu baris per bulan appointment yang tercatat.",
+    "expected_output": [
+      "bulan",
+      "fee_semua_idr",
+      "fee_completed_idr"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Gunakan tanggal hari pertama bulan. Jumlahkan fee seluruh status dan fee khusus completed secara terpisah. Isi nol bila sebulan tidak memiliki kunjungan selesai. Jelaskan di catatan mengapa fee tercatat tidak mengukur penerimaan atau laba bersih."
+  },
+  {
+    "id": "KM-06",
+    "title": "Kombinasi hari dan jam tersibuk",
+    "topic": "Operasional Appointment",
+    "difficulty": "Intermediate",
+    "business_question": "Hari dan jam apa yang memiliki volume appointment tertinggi?",
+    "analytical_grain": "Satu baris per kombinasi hari dan jam dengan volume maksimum.",
+    "expected_output": [
+      "hari_iso",
+      "jam",
+      "jumlah_appointment"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Gabungkan seluruh minggu dan semua status. Nyatakan hari ISO dari 1 (Senin) sampai 7 (Minggu), dan jam sebagai bilangan bulat 0–23. Sertakan semua kombinasi yang seri pada volume tertinggi."
+  },
+  {
+    "id": "KM-07",
+    "title": "Hari dan jam dengan tingkat absen atau pembatalan tertinggi",
+    "topic": "Operasional Appointment",
+    "difficulty": "Advanced",
+    "business_question": "Hari/jam mana yang memiliki no-show atau cancellation rate tertinggi?",
+    "analytical_grain": "Satu baris per metrik dan kombinasi hari–jam dengan rate tertinggi.",
+    "expected_output": [
+      "metrik",
+      "hari_iso",
+      "jam",
+      "jumlah_kejadian",
+      "jumlah_appointment",
+      "persentase"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Cari puncak 'no_show' dan 'cancelled' secara terpisah. Penyebut adalah semua appointment pada kombinasi hari ISO (Senin=1) dan jam 0–23 sepanjang periode. Bandingkan rasio sebelum pembulatan, sertakan seluruh seri, lalu tampilkan persentase dua desimal."
+  },
+  {
+    "id": "KM-08",
+    "title": "Komposisi status per metode pembayaran",
+    "topic": "Operasional Appointment",
+    "difficulty": "Intermediate",
+    "business_question": "Bagaimana status appointment berbeda menurut metode pembayaran?",
+    "analytical_grain": "Satu baris per kombinasi metode pembayaran dan status yang tercatat.",
+    "expected_output": [
+      "payment_method",
+      "status",
+      "jumlah_appointment",
+      "persentase"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Hitung jumlah tiap status dan persentasenya terhadap seluruh appointment dengan metode pembayaran yang sama. Pakai semua periode dan bulatkan persentase ke dua desimal."
+  },
+  {
+    "id": "KM-09",
+    "title": "Volume appointment dan pasien menurut kota",
+    "topic": "Operasional Appointment",
+    "difficulty": "Beginner",
+    "business_question": "Bagaimana pola appointment menurut kota pasien?",
+    "analytical_grain": "Satu baris per kota dengan appointment.",
+    "expected_output": [
+      "city",
+      "total_appointment",
+      "pasien_unik",
+      "completed_visits"
+    ],
+    "required_tables": [
+      "patients",
+      "appointments"
+    ],
+    "limitations": "Kelompokkan berdasarkan kota di master pasien. Hitung semua appointment, pasien unik pemilik appointment, dan appointment berstatus completed selama seluruh periode."
+  },
+  {
+    "id": "KM-10",
+    "title": "Dokter dengan jumlah appointment terbanyak",
+    "topic": "Operasional Appointment",
+    "difficulty": "Intermediate",
+    "business_question": "Dokter mana yang menangani appointment terbanyak dan bagaimana komposisi statusnya?",
+    "analytical_grain": "Satu baris per dokter yang menempati peringkat pertama.",
+    "expected_output": [
+      "doctor_id",
+      "total_appointment",
+      "completed",
+      "cancelled",
+      "rescheduled",
+      "no_show"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Hitung semua appointment sepanjang periode. Kembalikan semua dokter yang seri pada volume maksimum, beserta jumlah appointment untuk tiap status. Tampilkan ID dokter."
+  },
+  {
+    "id": "KM-11",
+    "title": "Spesialisasi dengan kunjungan selesai terbanyak",
+    "topic": "Operasional Appointment",
+    "difficulty": "Intermediate",
+    "business_question": "Spesialisasi mana yang memiliki volume kunjungan tertinggi?",
+    "analytical_grain": "Satu baris per spesialisasi dengan kunjungan selesai terbanyak.",
+    "expected_output": [
+      "specialization",
+      "completed_visits"
+    ],
+    "required_tables": [
+      "doctors",
+      "appointments"
+    ],
+    "limitations": "Definisikan kunjungan sebagai appointment berstatus completed sepanjang periode. Kembalikan semua spesialisasi yang seri pada nilai tertinggi."
+  },
+  {
+    "id": "KM-12",
+    "title": "Perbedaan fee dokter dan spesialisasi",
+    "topic": "Operasional Appointment",
+    "difficulty": "Advanced",
+    "business_question": "Apakah ada dokter/spesialisasi dengan fee rata-rata yang berbeda secara material?",
+    "analytical_grain": "Satu baris per dokter atau spesialisasi yang memenuhi ambang latihan.",
+    "expected_output": [
+      "dimensi",
+      "kategori",
+      "jumlah_fee",
+      "rata_fee_idr",
+      "selisih_pct"
+    ],
+    "required_tables": [
+      "appointments",
+      "doctors"
+    ],
+    "limitations": "Gunakan appointment completed dengan fee terisi. Bandingkan rata-rata dokter dan spesialisasi secara terpisah terhadap rata-rata seluruh kunjungan yang memenuhi filter, berbobot per appointment. Pilih selisih absolut minimal 10% sebelum pembulatan (ambang latihan). Gunakan label 'doctor_id' dan 'specialization', tampilkan selisih bertanda terhadap rata-rata klinik, bulatkan rata-rata dan selisih persen ke dua desimal."
+  },
+  {
+    "id": "KM-13",
+    "title": "Keluhan yang paling sering tercatat",
+    "topic": "Operasional Appointment",
+    "difficulty": "Beginner",
+    "business_question": "Bagaimana pola appointment berdasarkan complaint yang paling sering muncul?",
+    "analytical_grain": "Satu baris per keluhan dalam sepuluh teratas.",
+    "expected_output": [
+      "complaint",
+      "total_appointment",
+      "completed_visits",
+      "no_show_count"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Pilih sepuluh keluhan dengan jumlah appointment tertinggi (semua status); jika seri, dahulukan teks complaint menurut urutan menaik. Sertakan jumlah completed dan no_show selama seluruh periode."
+  },
+  {
+    "id": "KM-14",
+    "title": "Perbandingan appointment 2023 dan 2024",
+    "topic": "Operasional Appointment",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah terdapat perubahan pola appointment dari 2023 ke 2024?",
+    "analytical_grain": "Satu baris per tahun kalender dalam data.",
+    "expected_output": [
+      "tahun",
+      "tanggal_awal",
+      "tanggal_akhir",
+      "total_appointment",
+      "completed_visits",
+      "completion_pct",
+      "no_show_pct"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Gunakan seluruh appointment pada tahun kalender 2023 dan 2024. Tampilkan rentang tanggal teramati tiap tahun, volume, kunjungan completed, dan dua persentase terhadap seluruh appointment tahun tersebut (dua desimal). Perhatikan perbedaan cakupan tanggal saat menafsirkan tren."
+  },
+  {
+    "id": "KM-15",
+    "title": "Pasien terdaftar dan kunjungan selesai per kota",
+    "topic": "Pasien",
+    "difficulty": "Intermediate",
+    "business_question": "Kota mana yang menyumbang pasien dan kunjungan terbanyak?",
+    "analytical_grain": "Satu baris per kota pasien.",
+    "expected_output": [
+      "city",
+      "pasien_terdaftar",
+      "completed_visits",
+      "peringkat_pasien",
+      "peringkat_kunjungan"
+    ],
+    "required_tables": [
+      "patients",
+      "appointments"
+    ],
+    "limitations": "Gunakan seluruh master pasien, termasuk yang belum pernah berkunjung. Hitung pasien unik dan appointment completed per kota. Beri dua peringkat dengan DENSE_RANK menurun untuk mengetahui pemimpin masing-masing ukuran."
+  },
+  {
+    "id": "KM-16",
+    "title": "Kategori asuransi pasien",
+    "topic": "Pasien",
+    "difficulty": "Beginner",
+    "business_question": "Bagaimana distribusi pasien berdasarkan insurance_type?",
+    "analytical_grain": "Satu baris per jenis asuransi.",
+    "expected_output": [
+      "insurance_type",
+      "jumlah_pasien",
+      "persentase"
+    ],
+    "required_tables": [
+      "patients"
+    ],
+    "limitations": "Hitung pasien dari seluruh master. Gunakan seluruh pasien terdaftar sebagai penyebut dan nyatakan persentase pada skala 0–100 dengan dua desimal."
+  },
+  {
+    "id": "KM-17",
+    "title": "Kelompok umur dan gender pasien",
+    "topic": "Pasien",
+    "difficulty": "Intermediate",
+    "business_question": "Bagaimana distribusi pasien berdasarkan gender dan kelompok umur yang dihitung dari DOB?",
+    "analytical_grain": "Satu baris per kombinasi gender dan kelompok umur yang tercatat.",
+    "expected_output": [
+      "gender",
+      "kelompok_umur",
+      "jumlah_pasien"
+    ],
+    "required_tables": [
+      "patients"
+    ],
+    "limitations": "Hitung umur pada 31 Desember 2024 dari birth_year, yaitu tahun kelahiran yang disediakan pada lab publik. Gunakan label '0-17', '18-34', '35-54', '55+' dan 'tidak diketahui' bila tahun lahir kosong. Gunakan seluruh master pasien."
+  },
+  {
+    "id": "KM-18",
+    "title": "Pasien dengan appointment berulang",
+    "topic": "Pasien",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa proporsi pasien yang memiliki lebih dari satu appointment?",
+    "analytical_grain": "Satu baris untuk seluruh pasien terdaftar.",
+    "expected_output": [
+      "pasien_berulang",
+      "pasien_terdaftar",
+      "persentase"
+    ],
+    "required_tables": [
+      "patients",
+      "appointments"
+    ],
+    "limitations": "Pasien berulang memiliki sedikitnya dua appointment dari status apa pun selama seluruh periode. Penyebut mencakup seluruh pasien terdaftar, termasuk yang tidak memiliki appointment. Bulatkan persentase ke dua desimal."
+  },
+  {
+    "id": "KM-19",
+    "title": "Sepuluh pasien dengan kunjungan selesai terbanyak",
+    "topic": "Pasien",
+    "difficulty": "Beginner",
+    "business_question": "Siapa/kelompok pasien yang paling sering berkunjung? Gunakan agregasi patient_id dan hindari mengekspos identitas pribadi tanpa kebutuhan analisis.",
+    "analytical_grain": "Satu baris per ID pasien di sepuluh besar.",
+    "expected_output": [
+      "patient_id",
+      "completed_visits"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Gunakan ID pasien yang tersedia di lab serta jumlah appointment completed sepanjang periode. Ambil sepuluh pasien; jika jumlah kunjungannya sama, dahulukan patient_id terkecil menurut urutan teks."
+  },
+  {
+    "id": "KM-20",
+    "title": "Bulan registrasi dibandingkan dengan bulan kunjungan",
+    "topic": "Pasien",
+    "difficulty": "Intermediate",
+    "business_question": "Bagaimana pola kunjungan pasien baru berdasarkan registration_date dibandingkan periode appointment?",
+    "analytical_grain": "Satu baris per bulan appointment dengan sedikitnya satu kunjungan selesai.",
+    "expected_output": [
+      "bulan",
+      "completed_visits",
+      "baru",
+      "bulan_lanjutan",
+      "sebelum_registrasi"
+    ],
+    "required_tables": [
+      "patients",
+      "appointments"
+    ],
+    "limitations": "Khusus completed, hitung kunjungan 'baru' jika tanggal kunjungan pada atau setelah registrasi dalam bulan kalender yang sama. 'bulan_lanjutan' adalah kunjungan pada bulan setelah bulan registrasi; 'sebelum_registrasi' menghitung tanggal kunjungan sebelum tanggal registrasi, termasuk dalam bulan yang sama. Tampilkan bulan sebagai tanggal hari pertama. Satu pasien dapat menyumbang beberapa kunjungan."
+  },
+  {
+    "id": "KM-21",
+    "title": "Frekuensi kunjungan menurut asuransi dan kota",
+    "topic": "Pasien",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah terdapat perbedaan frekuensi kunjungan berdasarkan insurance_type atau kota?",
+    "analytical_grain": "Satu baris per kombinasi asuransi dan kota yang terdapat pada master pasien.",
+    "expected_output": [
+      "insurance_type",
+      "city",
+      "pasien_terdaftar",
+      "completed_visits",
+      "kunjungan_per_pasien"
+    ],
+    "required_tables": [
+      "patients",
+      "appointments"
+    ],
+    "limitations": "Gunakan seluruh periode dan hitung kunjungan completed per pasien terdaftar, termasuk pasien dengan nol kunjungan. Kelompokkan menurut kombinasi insurance_type dan city; bulatkan rata-rata ke dua desimal."
+  },
+  {
+    "id": "KM-22",
+    "title": "Diagnosis dan kode ICD paling sering",
+    "topic": "Diagnosis",
+    "difficulty": "Intermediate",
+    "business_question": "Apa diagnosis/ICD code yang paling sering muncul?",
+    "analytical_grain": "Satu baris per kombinasi kode dan deskripsi yang memiliki frekuensi maksimum.",
+    "expected_output": [
+      "icd_code",
+      "description",
+      "jumlah_diagnosis"
+    ],
+    "required_tables": [
+      "diagnoses"
+    ],
+    "limitations": "Hitung seluruh baris diagnosis berdasarkan pasangan icd_code dan description. Kembalikan semua pasangan yang seri dengan jumlah tertinggi."
+  },
+  {
+    "id": "KM-23",
+    "title": "Distribusi tingkat keparahan diagnosis",
+    "topic": "Diagnosis",
+    "difficulty": "Beginner",
+    "business_question": "Bagaimana distribusi diagnosis menurut severity?",
+    "analytical_grain": "Satu baris per severity yang tercatat.",
+    "expected_output": [
+      "severity",
+      "jumlah_diagnosis",
+      "persentase"
+    ],
+    "required_tables": [
+      "diagnoses"
+    ],
+    "limitations": "Gunakan seluruh diagnosis. Hitung frekuensi dan persentase tiap severity terhadap jumlah baris diagnosis sepanjang periode, dengan dua desimal."
+  },
+  {
+    "id": "KM-24",
+    "title": "Diagnosis dengan jumlah kebutuhan follow-up tertinggi",
+    "topic": "Diagnosis",
+    "difficulty": "Intermediate",
+    "business_question": "Diagnosis apa yang paling sering membutuhkan follow-up?",
+    "analytical_grain": "Satu baris per kode dan deskripsi dengan jumlah follow-up maksimum.",
+    "expected_output": [
+      "icd_code",
+      "description",
+      "butuh_follow_up"
+    ],
+    "required_tables": [
+      "diagnoses"
+    ],
+    "limitations": "Hitung baris yang memiliki follow_up_required = true untuk setiap pasangan kode dan deskripsi. Ambil semua pasangan dengan frekuensi tertinggi sepanjang periode."
+  },
+  {
+    "id": "KM-25",
+    "title": "Persentase follow-up menurut diagnosis dan tingkat keparahan",
+    "topic": "Diagnosis",
+    "difficulty": "Intermediate",
+    "business_question": "Bagaimana follow-up rate menurut diagnosis dan severity?",
+    "analytical_grain": "Satu baris per kode ICD, deskripsi, dan severity yang tercatat.",
+    "expected_output": [
+      "icd_code",
+      "description",
+      "severity",
+      "jumlah_diagnosis",
+      "butuh_follow_up",
+      "follow_up_pct"
+    ],
+    "required_tables": [
+      "diagnoses"
+    ],
+    "limitations": "Gunakan seluruh diagnosis pada kombinasi icd_code, description, severity sebagai penyebut dan jumlah follow_up_required = true sebagai pembilang. Tampilkan persentase dua desimal."
+  },
+  {
+    "id": "KM-26",
+    "title": "Komposisi diagnosis tiap spesialisasi",
+    "topic": "Diagnosis",
+    "difficulty": "Intermediate",
+    "business_question": "Bagaimana diagnosis berbeda menurut spesialisasi dokter?",
+    "analytical_grain": "Satu baris per spesialisasi dan kode ICD yang tercatat.",
+    "expected_output": [
+      "specialization",
+      "icd_code",
+      "jumlah_diagnosis",
+      "persentase"
+    ],
+    "required_tables": [
+      "doctors",
+      "appointments",
+      "diagnoses"
+    ],
+    "limitations": "Hubungkan diagnosis ke spesialisasi lewat appointment. Gunakan semua status dan hitung baris diagnosis per kode ICD serta persentasenya terhadap seluruh diagnosis dalam spesialisasi itu, dibulatkan ke dua desimal."
+  },
+  {
+    "id": "KM-27",
+    "title": "Tren bulanan diagnosis teratas",
+    "topic": "Diagnosis",
+    "difficulty": "Advanced",
+    "business_question": "Bagaimana tren diagnosis utama dari waktu ke waktu?",
+    "analytical_grain": "Satu baris per bulan appointment dan kode ICD terpilih.",
+    "expected_output": [
+      "bulan",
+      "icd_code",
+      "jumlah_diagnosis"
+    ],
+    "required_tables": [
+      "diagnoses",
+      "appointments"
+    ],
+    "limitations": "Pilih tiga kode ICD dengan jumlah diagnosis terbanyak sepanjang periode. Jika seri, dahulukan kode terkecil. Gunakan tanggal appointment (semua status) sebagai proksi waktu diagnosis. Tampilkan tanggal hari pertama setiap bulan yang ada pada tabel appointments, termasuk hitungan nol untuk kode terpilih yang tidak tercatat pada bulan tersebut."
+  },
+  {
+    "id": "KM-28",
+    "title": "Pola status appointment menurut kode diagnosis",
+    "topic": "Diagnosis",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah diagnosis tertentu memiliki pola appointment/status yang berbeda?",
+    "analytical_grain": "Satu baris per kode ICD dan status appointment yang teramati.",
+    "expected_output": [
+      "icd_code",
+      "status",
+      "jumlah_appointment",
+      "persentase"
+    ],
+    "required_tables": [
+      "diagnoses",
+      "appointments"
+    ],
+    "limitations": "Hitung appointment berbeda (DISTINCT appt_id) yang terkait tiap kode ICD, lalu hitung persentase menurut status dalam kode tersebut, dua desimal. Gunakan seluruh periode; satu appointment dapat berkontribusi ke lebih dari satu kode ICD."
+  },
+  {
+    "id": "KM-29",
+    "title": "Frekuensi dan jumlah obat",
+    "topic": "Resep & Pengobatan",
+    "difficulty": "Beginner",
+    "business_question": "Obat apa yang paling sering diresepkan berdasarkan jumlah prescription rows dan total quantity?",
+    "analytical_grain": "Satu baris per obat",
+    "expected_output": [
+      "medicine_name",
+      "prescription_rows",
+      "total_quantity"
+    ],
+    "required_tables": [
+      "prescriptions"
+    ],
+    "limitations": "Seluruh periode resep. Hitung baris item dan jumlahkan quantity untuk setiap obat. Obat dengan item terbanyak dapat berbeda dari obat dengan quantity terbanyak."
+  },
+  {
+    "id": "KM-30",
+    "title": "Distribusi rute pemberian",
+    "topic": "Resep & Pengobatan",
+    "difficulty": "Beginner",
+    "business_question": "Bagaimana distribusi resep menurut route?",
+    "analytical_grain": "Satu baris per route",
+    "expected_output": [
+      "route",
+      "prescription_rows",
+      "pct_items"
+    ],
+    "required_tables": [
+      "prescriptions"
+    ],
+    "limitations": "Gunakan seluruh item resep sebagai denominator. Laporkan persentase pada skala 0–100, dibulatkan dua desimal."
+  },
+  {
+    "id": "KM-31",
+    "title": "Sebaran durasi terapi",
+    "topic": "Resep & Pengobatan",
+    "difficulty": "Beginner",
+    "business_question": "Bagaimana durasi terapi (`duration_days`) tersebar menurut obat atau route?",
+    "analytical_grain": "Satu baris per kombinasi route dan durasi",
+    "expected_output": [
+      "route",
+      "duration_days",
+      "prescription_rows"
+    ],
+    "required_tables": [
+      "prescriptions"
+    ],
+    "limitations": "Gunakan seluruh resep. Buat distribusi frekuensi untuk setiap nilai duration_days yang teramati pada masing-masing route. Angka adalah durasi tercatat pada item."
+  },
+  {
+    "id": "KM-32",
+    "title": "Diagnosis dengan item resep terbanyak",
+    "topic": "Resep & Pengobatan",
+    "difficulty": "Intermediate",
+    "business_question": "Diagnosis apa yang paling banyak menghasilkan resep?",
+    "analytical_grain": "Satu baris per kode ICD teratas",
+    "expected_output": [
+      "icd_code",
+      "prescription_rows"
+    ],
+    "required_tables": [
+      "diagnoses",
+      "prescriptions"
+    ],
+    "limitations": "Pada seluruh periode, hitung baris item resep per kode ICD melalui diagnosis_id. Kembalikan semua kode yang seri pada jumlah tertinggi."
+  },
+  {
+    "id": "KM-33",
+    "title": "Item resep per diagnosis dan appointment",
+    "topic": "Resep & Pengobatan",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa rata-rata jumlah item resep per diagnosis/appointment?",
+    "analytical_grain": "Satu baris ringkasan seluruh periode",
+    "expected_output": [
+      "avg_items_per_diagnosis",
+      "avg_items_per_appointment"
+    ],
+    "required_tables": [
+      "diagnoses",
+      "prescriptions",
+      "appointments"
+    ],
+    "limitations": "Gunakan semua diagnosis serta semua appointment lintas status sebagai dua denominator terpisah. Sertakan entitas tanpa resep sebagai nol. Hitung resep per appointment melalui diagnoses dan bulatkan kedua rata-rata ke dua desimal."
+  },
+  {
+    "id": "KM-34",
+    "title": "Pencilan kuantitas dan durasi",
+    "topic": "Resep & Pengobatan",
+    "difficulty": "Advanced",
+    "business_question": "Apakah terdapat obat dengan quantity atau duration_days yang menjadi outlier?",
+    "analytical_grain": "Satu baris per obat",
+    "expected_output": [
+      "medicine_name",
+      "quantity_outliers",
+      "duration_outliers"
+    ],
+    "required_tables": [
+      "prescriptions"
+    ],
+    "limitations": "Untuk setiap obat, hitung Q1 dan Q3 kontinu pada seluruh item untuk masing-masing ukuran. Hitung nilai yang di bawah Q1−1,5×IQR atau di atas Q3+1,5×IQR secara terpisah. Tampilkan juga obat dengan nol pencilan. Aturan statistik ini tidak menilai ketepatan resep."
+  },
+  {
+    "id": "KM-35",
+    "title": "Pola resep menurut tingkat keparahan",
+    "topic": "Resep & Pengobatan",
+    "difficulty": "Intermediate",
+    "business_question": "Bagaimana pola resep menurut severity atau follow-up_required?",
+    "analytical_grain": "Satu baris per severity dan follow_up_required",
+    "expected_output": [
+      "severity",
+      "follow_up_required",
+      "diagnosis_count",
+      "prescription_rows",
+      "avg_items"
+    ],
+    "required_tables": [
+      "diagnoses",
+      "prescriptions"
+    ],
+    "limitations": "Gunakan seluruh diagnosis, termasuk yang tanpa resep. Hitung diagnosis unik, jumlah item resep, dan rata-rata item per diagnosis (dua desimal) pada tiap kombinasi."
+  },
+  {
+    "id": "KM-36",
+    "title": "Perubahan komposisi rute resep",
+    "topic": "Resep & Pengobatan",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah pola resep berubah antarperiode?",
+    "analytical_grain": "Satu baris per tahun resep dan route",
+    "expected_output": [
+      "year",
+      "route",
+      "prescription_rows",
+      "pct_items"
+    ],
+    "required_tables": [
+      "prescriptions"
+    ],
+    "limitations": "Kelompokkan seluruh item berdasarkan tahun kalender prescribed_date dan route yang teramati. Untuk membandingkan komposisi, bagi jumlah item route dengan total item tahun itu, dalam persen dua desimal. Cakupan bulan per tahun dapat berbeda."
+  },
+  {
+    "id": "KM-37",
+    "title": "Dokter menurut spesialisasi dan pengalaman",
+    "topic": "Dokter & Spesialisasi",
+    "difficulty": "Beginner",
+    "business_question": "Bagaimana distribusi dokter menurut spesialisasi dan pengalaman?",
+    "analytical_grain": "Satu baris per spesialisasi dan kelompok pengalaman yang teramati",
+    "expected_output": [
+      "specialization",
+      "experience_band",
+      "doctor_count"
+    ],
+    "required_tables": [
+      "doctors"
+    ],
+    "limitations": "Gunakan semua dokter pada master. Buat kelompok '0-4', '5-9', '10-19', '20+' tahun dan 'unknown' untuk pengalaman kosong."
+  },
+  {
+    "id": "KM-38",
+    "title": "Pengalaman, volume, dan fee dokter",
+    "topic": "Dokter & Spesialisasi",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah dokter dengan pengalaman lebih tinggi memiliki volume appointment atau fee yang berbeda?",
+    "analytical_grain": "Satu baris per kelompok pengalaman",
+    "expected_output": [
+      "experience_band",
+      "doctor_count",
+      "avg_appointments_per_doctor",
+      "avg_completed_fee"
+    ],
+    "required_tables": [
+      "doctors",
+      "appointments"
+    ],
+    "limitations": "Bandingkan '<10' dan '10+' tahun, abaikan pengalaman kosong. Hitung semua appointment lintas status per dokter termasuk dokter tanpa appointment, lalu ambil rata-rata antar dokter. Untuk fee, gunakan rata-rata per appointment completed pada kelompok, dalam IDR. Bulatkan kedua rata-rata dua desimal."
+  },
+  {
+    "id": "KM-39",
+    "title": "Dokter dengan kunjungan selesai terbanyak",
+    "topic": "Dokter & Spesialisasi",
+    "difficulty": "Beginner",
+    "business_question": "Dokter mana yang memiliki completed visits terbanyak?",
+    "analytical_grain": "Satu baris per dokter teratas",
+    "expected_output": [
+      "doctor_id",
+      "completed_visits"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Gunakan seluruh periode dan hanya status completed. Tampilkan ID dokter dan jumlah appointment selesai untuk semua dokter yang seri di posisi pertama."
+  },
+  {
+    "id": "KM-40",
+    "title": "Komposisi pasien dan diagnosis per spesialisasi",
+    "topic": "Dokter & Spesialisasi",
+    "difficulty": "Intermediate",
+    "business_question": "Bagaimana mix pasien/diagnosis per spesialisasi?",
+    "analytical_grain": "Satu baris per spesialisasi dan kode ICD yang teramati",
+    "expected_output": [
+      "specialization",
+      "icd_code",
+      "unique_patients",
+      "diagnosis_count"
+    ],
+    "required_tables": [
+      "doctors",
+      "appointments",
+      "diagnoses"
+    ],
+    "limitations": "Ambil appointment completed sepanjang periode yang memiliki diagnosis. Dalam setiap pasangan spesialisasi dan kode ICD, hitung pasien unik serta diagnosis unik. Satu pasien dapat muncul di beberapa kelompok."
+  },
+  {
+    "id": "KM-41",
+    "title": "Porsi beban appointment per dokter",
+    "topic": "Dokter & Spesialisasi",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah distribusi beban appointment antar dokter terlihat timpang?",
+    "analytical_grain": "Satu baris per dokter",
+    "expected_output": [
+      "doctor_id",
+      "appointments_count",
+      "share_pct",
+      "difference_from_mean"
+    ],
+    "required_tables": [
+      "doctors",
+      "appointments"
+    ],
+    "limitations": "Gunakan seluruh dokter dan appointment lintas status sepanjang periode. Tampilkan volume, persen terhadap total appointment, serta selisih bertanda (volume dokter dikurangi rata-rata volume seluruh dokter). Bulatkan persen dan selisih ke dua desimal. Volume terjadwal tidak mengukur kapasitas."
+  },
+  {
+    "id": "KM-42",
+    "title": "Kesesuaian hari appointment dengan jadwal",
+    "topic": "Dokter & Spesialisasi",
+    "difficulty": "Advanced",
+    "business_question": "Bagaimana schedule_days dokter dibandingkan dengan pola appointment aktual? Jangan menyimpulkan utilisasi tanpa definisi kapasitas yang valid.",
+    "analytical_grain": "Satu baris per dokter dan jadwal yang tercatat",
+    "expected_output": [
+      "doctor_id",
+      "schedule_days",
+      "on_schedule",
+      "off_schedule"
+    ],
+    "required_tables": [
+      "doctors",
+      "appointments"
+    ],
+    "limitations": "Bandingkan hari tanggal setiap appointment (seluruh status) dengan schedule_days. Rentang menyertakan kedua ujung, daftar koma hanya memuat hari yang tertulis. Hitung appointment dalam dan di luar jadwal. Gunakan seluruh dokter dan abaikan appointment tanpa tanggal valid. Jadwal mingguan tidak menunjukkan slot atau jam kapasitas."
+  },
+  {
+    "id": "KM-43",
+    "title": "Total fee kunjungan selesai",
+    "topic": "Revenue/Financial Proxy",
+    "difficulty": "Beginner",
+    "business_question": "Berapa total fee tercatat dari appointment completed?",
+    "analytical_grain": "Satu baris seluruh periode",
+    "expected_output": [
+      "total_completed_fee_idr"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Jumlahkan fee_idr pada appointment berstatus completed sepanjang periode. Nilainya merupakan fee tercatat. Data pembayaran aktual, biaya, dan laba tidak tersedia."
+  },
+  {
+    "id": "KM-44",
+    "title": "Fee menurut empat dimensi",
+    "topic": "Revenue/Financial Proxy",
+    "difficulty": "Intermediate",
+    "business_question": "Bagaimana fee tercatat menurut dokter, spesialisasi, kota, dan metode pembayaran?",
+    "analytical_grain": "Satu baris per nilai dalam masing-masing dimensi",
+    "expected_output": [
+      "dimension",
+      "segment",
+      "completed_visits",
+      "total_fee_idr"
+    ],
+    "required_tables": [
+      "appointments",
+      "patients",
+      "doctors"
+    ],
+    "limitations": "Buat empat rincian terpisah atas appointment completed sepanjang periode, dengan label dimension 'doctor_id', 'specialization', 'city', dan 'payment_method'. Gunakan kota pasien; segment berupa teks. Tiap rincian memuat jumlah appointment dan jumlah fee. Menjumlahkan keempat rincian sekaligus akan menggandakan fee."
+  },
+  {
+    "id": "KM-45",
+    "title": "Fee rata-rata per kunjungan selesai",
+    "topic": "Revenue/Financial Proxy",
+    "difficulty": "Beginner",
+    "business_question": "Bagaimana average fee per completed appointment?",
+    "analytical_grain": "Satu baris seluruh periode",
+    "expected_output": [
+      "avg_completed_fee_idr"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Gunakan hanya appointment completed dengan fee_idr terisi pada seluruh periode. Laporkan rata-rata aritmetika fee tercatat per appointment dalam IDR, dibulatkan dua desimal."
+  },
+  {
+    "id": "KM-46",
+    "title": "Distribusi fee menurut pembayaran",
+    "topic": "Revenue/Financial Proxy",
+    "difficulty": "Beginner",
+    "business_question": "Apakah metode pembayaran tertentu memiliki pola fee yang berbeda?",
+    "analytical_grain": "Satu baris per metode pembayaran",
+    "expected_output": [
+      "payment_method",
+      "visits_with_fee",
+      "minimum_fee",
+      "avg_fee",
+      "maximum_fee"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Batasi ke appointment completed dengan fee_idr terisi pada seluruh periode. Hitung jumlah kunjungan dan fee minimum, rata-rata (dua desimal), serta maksimum dalam IDR. Perbandingan ini deskriptif."
+  },
+  {
+    "id": "KM-47",
+    "title": "Kontribusi fee menurut bulan",
+    "topic": "Revenue/Financial Proxy",
+    "difficulty": "Intermediate",
+    "business_question": "Bagaimana kontribusi fee tercatat bulanan?",
+    "analytical_grain": "Satu baris per bulan appointment selesai",
+    "expected_output": [
+      "month",
+      "total_fee_idr",
+      "contribution_pct"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Gunakan tanggal appointment completed pada seluruh periode. Keluarkan awal bulan bertipe DATE, jumlah fee_idr dan porsi fee bulan itu terhadap seluruh fee completed bertanggal, dalam persen dua desimal. Bulan yang tercatat sebagian tetap disertakan."
+  },
+  {
+    "id": "KM-48",
+    "title": "Spesialisasi dengan volume tinggi dan fee rendah",
+    "topic": "Revenue/Financial Proxy",
+    "difficulty": "Advanced",
+    "business_question": "Identifikasi segmen dengan volume tinggi tetapi fee rata-rata relatif rendah, tanpa menyebutnya sebagai profitabilitas.",
+    "analytical_grain": "Satu baris per spesialisasi yang memenuhi kedua kriteria",
+    "expected_output": [
+      "specialization",
+      "completed_visits",
+      "avg_fee_idr"
+    ],
+    "required_tables": [
+      "appointments",
+      "doctors"
+    ],
+    "limitations": "Definisikan segmen sebagai spesialisasi dengan minimal satu appointment completed sepanjang periode. Volume tinggi berarti jumlah completed di atas rata-rata volume antarsegmen; fee rendah berarti rata-rata fee segmen di bawah rata-rata seluruh appointment completed (tertimbang per kunjungan). Terapkan ambang pada angka belum dibulatkan, lalu tampilkan rata-rata fee dua desimal."
+  },
+  {
+    "id": "KM-49",
+    "title": "Audit lima relasi foreign key",
+    "topic": "Data Quality & Governance",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah seluruh foreign key appointment, diagnosis, dan prescription dapat di-join tanpa orphan record?",
+    "analytical_grain": "Satu baris per relasi",
+    "expected_output": [
+      "relationship",
+      "orphan_rows"
+    ],
+    "required_tables": [
+      "appointments",
+      "patients",
+      "doctors",
+      "diagnoses",
+      "prescriptions"
+    ],
+    "limitations": "Audit seluruh baris anak. Gunakan label relationship 'tabel_anak.kolom' untuk kelima foreign key yang didokumentasikan. Hitung baris yang tidak memiliki induk, termasuk foreign key kosong; tampilkan juga hasil nol."
+  },
+  {
+    "id": "KM-50",
+    "title": "Audit keunikan ID",
+    "topic": "Data Quality & Governance",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah ada duplicate ID?",
+    "analytical_grain": "Satu baris per tabel",
+    "expected_output": [
+      "table_name",
+      "duplicate_rows"
+    ],
+    "required_tables": [
+      "patients",
+      "doctors",
+      "appointments",
+      "diagnoses",
+      "prescriptions"
+    ],
+    "limitations": "Hitung baris duplikat di luar kemunculan pertama setiap primary ID yang terisi, pada semua tabel sepanjang periode. Gunakan nama tabel sebagai label dan sertakan hasil nol."
+  },
+  {
+    "id": "KM-51",
+    "title": "Kelengkapan kolom analitis",
+    "topic": "Data Quality & Governance",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa missing value per kolom penting?",
+    "analytical_grain": "Satu baris per kolom yang diperiksa",
+    "expected_output": [
+      "field",
+      "missing_rows"
+    ],
+    "required_tables": [
+      "patients",
+      "doctors",
+      "appointments",
+      "diagnoses",
+      "prescriptions"
+    ],
+    "limitations": "Audit seluruh baris: patients.blood_type, patients.insurance_type, doctors.experience_years, appointments.appt_date, appointments.fee_idr, diagnoses.severity, diagnoses.follow_up_required, prescriptions.quantity dan prescriptions.duration_days. Gunakan label 'tabel.kolom'. Nilai NULL serta teks kosong setelah TRIM dihitung missing. Sertakan hasil nol."
+  },
+  {
+    "id": "KM-52",
+    "title": "Format tanggal dan keberhasilan parsing",
+    "topic": "Data Quality & Governance",
+    "difficulty": "Advanced",
+    "business_question": "Apakah format tanggal konsisten dan dapat diparse?",
+    "analytical_grain": "Satu baris per kolom tanggal dan format mentah yang teramati",
+    "expected_output": [
+      "field",
+      "raw_format",
+      "total_rows",
+      "unparsed_rows"
+    ],
+    "required_tables": [
+      "appointments",
+      "prescriptions",
+      "patients"
+    ],
+    "limitations": "Audit appointments.appt_date, prescriptions.prescribed_date dan patients.registration_date di seluruh data. Gunakan nama 'tabel.kolom' tanpa sufiks _raw sebagai field. Klasifikasikan bentuk teks _raw menjadi 'YYYY-MM-DD', 'DD/MM/YYYY', 'DD-MM-YYYY', 'missing' atau 'other'. Hitung jumlah baris dan jumlah yang kolom DATE hasil normalisasinya NULL."
+  },
+  {
+    "id": "KM-53",
+    "title": "Pemeriksaan rentang nilai",
+    "topic": "Data Quality & Governance",
+    "difficulty": "Beginner",
+    "business_question": "Apakah ada nilai tidak wajar pada fee, quantity, duration_days, atau experience_years?",
+    "analytical_grain": "Satu baris per kolom numerik yang diperiksa",
+    "expected_output": [
+      "field",
+      "flagged_rows"
+    ],
+    "required_tables": [
+      "appointments",
+      "doctors",
+      "prescriptions"
+    ],
+    "limitations": "Gunakan seluruh data dan label 'tabel.kolom'. Tandai fee_idr dan consultation_fee_idr negatif, quantity atau duration_days kurang dari atau sama dengan nol, serta experience_years negatif. Kosong tidak dihitung. Sertakan hasil nol. Ini adalah uji rentang dasar, bukan ambang klinis."
+  },
+  {
+    "id": "KM-54",
+    "title": "Selisih tanggal resep dan appointment",
+    "topic": "Data Quality & Governance",
+    "difficulty": "Intermediate",
+    "business_question": "Apakah ada perbedaan antara tanggal appointment, diagnosis, dan prescribed_date yang perlu diperhatikan?",
+    "analytical_grain": "Satu baris per kategori tanggal yang teramati",
+    "expected_output": [
+      "timing",
+      "prescription_rows"
+    ],
+    "required_tables": [
+      "prescriptions",
+      "diagnoses",
+      "appointments"
+    ],
+    "limitations": "Gunakan semua baris resep. Hubungkan resep ke appointment melalui diagnosis, lalu klasifikasikan prescribed_date relatif terhadap appt_date: 'before', 'same_day', 'after', atau 'unknown' jika salah satu tanggal kosong. Waktu diagnosis tidak tersedia, sehingga selisih terhadap tanggal diagnosis tidak terukur."
+  },
+  {
+    "id": "KM-55",
+    "title": "Batas interpretasi KPI",
+    "topic": "Data Quality & Governance",
+    "difficulty": "Intermediate",
+    "business_question": "Apa keterbatasan dataset yang harus diketahui sebelum KPI dipakai untuk keputusan bisnis?",
+    "analytical_grain": "Satu baris ringkasan seluruh periode",
+    "expected_output": [
+      "first_appt_date",
+      "last_appt_date",
+      "non_completed_appointments",
+      "non_completed_fee_idr",
+      "multi_item_diagnoses"
+    ],
+    "required_tables": [
+      "appointments",
+      "prescriptions"
+    ],
+    "limitations": "Kuantifikasi tiga batasan dalam satu baris: tanggal appointment minimum/maksimum (cakupan pengamatan), jumlah appointment selain completed dan jumlah fee_idr-nya (fee tercatat tidak membuktikan pembayaran), serta jumlah diagnosis_id dengan lebih dari satu item resep (risiko hitung ganda saat join). Data juga tidak mencatat kapasitas slot dan outcome terapi."
+  },
+  {
+    "id": "KM-56",
+    "title": "Pasien tanpa appointment",
+    "topic": "Analisis lanjutan",
+    "difficulty": "Beginner",
+    "business_question": "Berapa pasien terdaftar di setiap jenis asuransi yang belum memiliki satu pun appointment?",
+    "analytical_grain": "Satu baris per jenis asuransi",
+    "expected_output": [
+      "insurance_type",
+      "total_pasien",
+      "tanpa_appointment"
+    ],
+    "required_tables": [
+      "patients",
+      "appointments"
+    ],
+    "limitations": "Gunakan semua pasien dan seluruh status pada periode data. Tampilkan jenis asuransi walaupun jumlah tanpa appointment nol. Hitung pasien satu kali."
+  },
+  {
+    "id": "KM-57",
+    "title": "Jarak antarkunjungan",
+    "topic": "Analisis lanjutan",
+    "difficulty": "Advanced",
+    "business_question": "Berapa median jeda hari antartanggal kunjungan selesai berturut-turut menurut kota pasien?",
+    "analytical_grain": "Satu baris per kota yang mempunyai pasangan tanggal",
+    "expected_output": [
+      "city",
+      "jumlah_jeda",
+      "median_hari"
+    ],
+    "required_tables": [
+      "patients",
+      "appointments"
+    ],
+    "limitations": "Gunakan seluruh periode. Gabungkan kunjungan pasien pada hari yang sama sebelum mengukur jeda. Setiap pasangan tanggal berurutan punya bobot sama. Gunakan median kontinu, dua desimal."
+  },
+  {
+    "id": "KM-58",
+    "title": "Kunjungan ulang 30 hari",
+    "topic": "Analisis lanjutan",
+    "difficulty": "Advanced",
+    "business_question": "Berapa persen pasien yang kembali dalam 30 hari setelah tanggal kunjungan selesai pertama yang teramati?",
+    "analytical_grain": "Satu baris untuk seluruh periode",
+    "expected_output": [
+      "pasien_eligible",
+      "kembali_30_hari",
+      "persen_kembali"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Gunakan hanya pasien yang kunjungan selesai pertamanya terjadi minimal 30 hari sebelum tanggal appointment maksimum (semua status). Hitung kunjungan selesai berikutnya pada hari ke-1 hingga ke-30, inklusif. Bulatkan persen dua desimal."
+  },
+  {
+    "id": "KM-59",
+    "title": "Kesinambungan dengan satu dokter",
+    "topic": "Analisis lanjutan",
+    "difficulty": "Intermediate",
+    "business_question": "Dari pasien yang menyelesaikan minimal dua appointment, berapa yang selalu menemui dokter yang sama?",
+    "analytical_grain": "Satu baris untuk seluruh periode",
+    "expected_output": [
+      "pasien_berulang",
+      "satu_dokter",
+      "persen_satu_dokter"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Hanya hitung appointment completed. Gunakan seluruh periode, satu pasien sebagai penyebut, dan bulatkan persen dua desimal."
+  },
+  {
+    "id": "KM-60",
+    "title": "Retensi kohort bulan berikutnya",
+    "topic": "Analisis lanjutan",
+    "difficulty": "Advanced",
+    "business_question": "Untuk setiap kohort kunjungan selesai pertama, berapa pasien yang kembali pada bulan kalender berikutnya?",
+    "analytical_grain": "Satu baris per bulan kohort yang dapat diamati lengkap",
+    "expected_output": [
+      "bulan_kohort",
+      "jumlah_pasien",
+      "kembali_bulan_berikut"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Tentukan kohort dari bulan completed pertama yang teramati. Tampilkan awal bulan bertipe DATE. Sertakan kohort hanya jika hari terakhir bulan berikutnya â‰¤ tanggal maksimum appointment semua status. Hitung setiap pasien paling banyak sekali per kohort."
+  },
+  {
+    "id": "KM-61",
+    "title": "Jangkauan spesialisasi",
+    "topic": "Analisis lanjutan",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa pasien yang mengunjungi tepat satu, dua, tiga, atau lebih spesialisasi berbeda?",
+    "analytical_grain": "Satu baris per jumlah spesialisasi yang teramati",
+    "expected_output": [
+      "jumlah_spesialisasi",
+      "jumlah_pasien"
+    ],
+    "required_tables": [
+      "appointments",
+      "doctors"
+    ],
+    "limitations": "Hitung spesialisasi unik dari appointment completed sepanjang periode. Gunakan angka tepat, termasuk nilai di atas tiga. Keluarkan pasien tanpa kunjungan selesai."
+  },
+  {
+    "id": "KM-62",
+    "title": "Fee dibanding tarif dokter",
+    "topic": "Analisis lanjutan",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa appointment selesai dengan fee tercatat di bawah, sama dengan, atau di atas tarif konsultasi dokter?",
+    "analytical_grain": "Satu baris per spesialisasi dengan pasangan biaya lengkap",
+    "expected_output": [
+      "specialization",
+      "di_bawah",
+      "sama",
+      "di_atas"
+    ],
+    "required_tables": [
+      "appointments",
+      "doctors"
+    ],
+    "limitations": "Bandingkan fee_idr dan consultation_fee_idr untuk setiap appointment completed sepanjang periode. Abaikan pasangan yang salah satu nilainya kosong. Hitung kejadian, tanpa menyimpulkan diskon atau pembayaran."
+  },
+  {
+    "id": "KM-63",
+    "title": "Slot waktu dengan lebih dari satu janji",
+    "topic": "Analisis lanjutan",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa slot dokter yang memiliki lebih dari satu appointment pada tanggal dan jam yang sama?",
+    "analytical_grain": "Satu baris per dokter termasuk dokter tanpa slot ganda",
+    "expected_output": [
+      "doctor_id",
+      "slot_ganda",
+      "appointment_di_slot_ganda"
+    ],
+    "required_tables": [
+      "doctors",
+      "appointments"
+    ],
+    "limitations": "Gunakan semua status dan waktu persis pada seluruh periode. Satu slot ditentukan oleh dokter, tanggal, dan waktu. Hitung seluruh appointment di slot ganda, termasuk yang pertama. Hasil nol bila dokter tidak memiliki slot ganda."
+  },
+  {
+    "id": "KM-64",
+    "title": "Hari tanpa appointment",
+    "topic": "Analisis lanjutan",
+    "difficulty": "Advanced",
+    "business_question": "Berapa hari tanpa appointment pada setiap bulan dalam rentang tanggal yang tersedia?",
+    "analytical_grain": "Satu baris per bulan dalam rentang observasi",
+    "expected_output": [
+      "bulan",
+      "hari_teramati",
+      "hari_tanpa_appointment"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Buat kalender dari tanggal appointment paling awal sampai paling akhir, inklusif. Jangan perluas bulan pertama atau terakhir melewati batas tersebut. Semua status dihitung. Tampilkan awal bulan sebagai DATE."
+  },
+  {
+    "id": "KM-65",
+    "title": "Volume tujuh hari berjalan",
+    "topic": "Analisis lanjutan",
+    "difficulty": "Advanced",
+    "business_question": "Bagaimana perubahan jumlah appointment tujuh hari berjalan selama 28 tanggal terakhir dalam dataset?",
+    "analytical_grain": "Satu baris per tanggal pada 28 hari kalender terakhir",
+    "expected_output": [
+      "tanggal",
+      "jumlah_harian",
+      "jumlah_7_hari"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Gunakan tanggal maksimum appointment sebagai akhir periode. Tampilkan hari tanpa janji sebagai nol. Setiap total berjalan mencakup hari tersebut serta enam hari sebelumnya, termasuk hari sebelum 28 tanggal yang ditampilkan. Gunakan semua status."
+  },
+  {
+    "id": "KM-66",
+    "title": "Pasangan obat pada satu diagnosis",
+    "topic": "Analisis lanjutan",
+    "difficulty": "Advanced",
+    "business_question": "Sepuluh pasangan obat berbeda mana yang paling sering tercatat bersama pada diagnosis yang sama?",
+    "analytical_grain": "Satu baris per pasangan obat terpilih",
+    "expected_output": [
+      "obat_a",
+      "obat_b",
+      "jumlah_diagnosis"
+    ],
+    "required_tables": [
+      "prescriptions"
+    ],
+    "limitations": "Gunakan seluruh periode. Buang nama obat kosong dan duplikat diagnosisâ€“obat. Urutkan kedua nama secara alfabetis dalam pasangan. Pilih 10 berdasarkan jumlah diagnosis menurun, lalu obat_a dan obat_b menaik jika seri. Kesamaan pencatatan tidak menunjukkan interaksi medis."
+  },
+  {
+    "id": "KM-67",
+    "title": "Konsistensi pasien resep",
+    "topic": "Analisis lanjutan",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa item resep yang ID pasiennya berbeda dari ID pasien pada appointment terkait?",
+    "analytical_grain": "Satu baris untuk seluruh rantai yang dapat dihubungkan",
+    "expected_output": [
+      "item_diperiksa",
+      "pasien_berbeda"
+    ],
+    "required_tables": [
+      "prescriptions",
+      "diagnoses",
+      "appointments"
+    ],
+    "limitations": "Hubungkan resep ke diagnosis lalu appointment sepanjang periode, semua status. Setiap rx_id dihitung satu kali. Bandingkan dua ID dengan IS DISTINCT FROM agar satu nilai kosong dihitung berbeda dari nilai terisi."
+  },
+  {
+    "id": "KM-68",
+    "title": "Kunjungan setelah indikasi follow-up",
+    "topic": "Analisis lanjutan",
+    "difficulty": "Advanced",
+    "business_question": "Berapa kunjungan selesai dengan indikasi follow-up yang disusul kunjungan selesai pasien yang sama dalam 60 hari?",
+    "analytical_grain": "Satu baris untuk seluruh kunjungan eligible",
+    "expected_output": [
+      "kunjungan_eligible",
+      "kembali_60_hari",
+      "persen_kembali"
+    ],
+    "required_tables": [
+      "appointments",
+      "diagnoses"
+    ],
+    "limitations": "Syarat awal minimal satu diagnosis dengan follow_up_required = TRUE. Keluarkan kunjungan yang jendela 60 harinya melampaui tanggal appointment maksimum semua status. Cari kunjungan pada hari ke-1 sampai ke-60 inklusif. Persen dua desimal. Kunjungan berikutnya belum tentu tindak lanjut diagnosis awal."
+  },
+  {
+    "id": "KM-69",
+    "title": "Transisi status pasien",
+    "topic": "Analisis lanjutan",
+    "difficulty": "Advanced",
+    "business_question": "Pasangan status apa saja yang muncul pada dua appointment pasien yang berurutan, dan berapa kali tiap pasangan terjadi?",
+    "analytical_grain": "Satu baris per pasangan status yang teramati",
+    "expected_output": [
+      "status_awal",
+      "status_berikut",
+      "jumlah_transisi"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Gunakan semua appointment sepanjang periode, urutkan per pasien menurut appt_date, appt_time dan appt_id menaik. Keluarkan appointment terakhir tiap pasien. Hitung pasangan yang sama statusnya juga."
+  },
+  {
+    "id": "KM-70",
+    "title": "Jumlah obat unik per kunjungan",
+    "topic": "Analisis lanjutan",
+    "difficulty": "Intermediate",
+    "business_question": "Bagaimana distribusi kunjungan selesai menurut jumlah jenis obat berbeda yang tercatat?",
+    "analytical_grain": "Satu baris per jumlah obat unik yang teramati",
+    "expected_output": [
+      "jumlah_obat",
+      "jumlah_kunjungan"
+    ],
+    "required_tables": [
+      "appointments",
+      "diagnoses",
+      "prescriptions"
+    ],
+    "limitations": "Hitung nama obat unik melintasi semua diagnosis dari satu appt_id pada seluruh periode. Abaikan nama kosong. Pertahankan kunjungan selesai tanpa obat dalam kelompok nol."
+  },
+  {
+    "id": "KM-71",
+    "title": "Kelengkapan rantai dokumentasi",
+    "topic": "Analisis lanjutan",
+    "difficulty": "Advanced",
+    "business_question": "Berapa kunjungan selesai yang memiliki diagnosis dan berapa yang memiliki resep tertaut pada tiap bulan?",
+    "analytical_grain": "Satu baris per bulan dengan kunjungan selesai",
+    "expected_output": [
+      "bulan",
+      "kunjungan_selesai",
+      "dengan_diagnosis",
+      "dengan_resep"
+    ],
+    "required_tables": [
+      "appointments",
+      "diagnoses",
+      "prescriptions"
+    ],
+    "limitations": "Kelompokkan menurut awal bulan tanggal appointment (DATE) di seluruh periode. Hitung setiap kunjungan sekali untuk tiap indikator. Resep harus tertaut lewat diagnosis kunjungan tersebut."
+  },
+  {
+    "id": "KM-72",
+    "title": "Kunjungan lintas dokter pada hari yang sama",
+    "topic": "Analisis lanjutan",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa hari-pasien dengan kunjungan selesai ke lebih dari satu dokter pada tanggal yang sama?",
+    "analytical_grain": "Satu baris untuk seluruh periode",
+    "expected_output": [
+      "total_hari_pasien",
+      "hari_pasien_lintas_dokter"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Satu hari-pasien adalah satu kombinasi patient_id dan appt_date yang memiliki kunjungan completed. Hitung pasangan tersebut sekali walaupun ada beberapa appointment dengan dokter yang sama."
+  },
+  {
+    "id": "KM-73",
+    "title": "Pangsa akhir pekan",
+    "topic": "Analisis lanjutan",
+    "difficulty": "Intermediate",
+    "business_question": "Berapa persen appointment yang jatuh pada hari Sabtu atau Minggu untuk setiap spesialisasi?",
+    "analytical_grain": "Satu baris per spesialisasi yang menerima appointment",
+    "expected_output": [
+      "specialization",
+      "total_appointment",
+      "akhir_pekan",
+      "persen_akhir_pekan"
+    ],
+    "required_tables": [
+      "appointments",
+      "doctors"
+    ],
+    "limitations": "Gunakan semua status dan seluruh periode. Gunakan hari ISO ke-6 dan ke-7 sebagai akhir pekan. Penyebut adalah jumlah appointment spesialisasi tersebut. Bulatkan persen dua desimal."
+  },
+  {
+    "id": "KM-74",
+    "title": "Pasien aktif pada dua tahun",
+    "topic": "Analisis lanjutan",
+    "difficulty": "Advanced",
+    "business_question": "Berapa pasien aktif pada 2023, aktif pada 2024, dan aktif di kedua tahun?",
+    "analytical_grain": "Satu baris untuk 2023 dan 2024",
+    "expected_output": [
+      "aktif_2023",
+      "aktif_2024",
+      "aktif_kedua_tahun"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Pasien aktif memiliki minimal satu appointment completed dalam tahun kalender terkait. Gunakan appt_date dan hitung patient_id unik. Satu pasien dapat masuk ketiga kolom."
+  },
+  {
+    "id": "KM-75",
+    "title": "Dokter dengan volume tertinggi per bulan",
+    "topic": "Analisis lanjutan",
+    "difficulty": "Advanced",
+    "business_question": "Dokter mana yang menyelesaikan appointment terbanyak pada tiap bulan dan berapa bagiannya dari seluruh kunjungan selesai bulan itu?",
+    "analytical_grain": "Satu baris per bulan dengan kunjungan selesai",
+    "expected_output": [
+      "bulan",
+      "doctor_id",
+      "kunjungan",
+      "persen_bulanan"
+    ],
+    "required_tables": [
+      "appointments"
+    ],
+    "limitations": "Gunakan seluruh periode dan awal bulan bertipe DATE. Jika jumlah kunjungan seri, pilih doctor_id yang paling awal secara leksikografis. Bulatkan pangsa persen dua desimal dengan total kunjungan completed di bulan yang sama sebagai penyebut."
+  }
+]

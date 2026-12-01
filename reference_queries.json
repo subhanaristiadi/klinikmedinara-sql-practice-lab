@@ -1,0 +1,527 @@
+{
+  "KM-01": {
+    "sql": "SELECT 'total' AS dimensi, 'semua' AS kategori, COUNT(*) AS jumlah_pasien FROM patients\nUNION ALL\nSELECT 'city', city, COUNT(*) FROM patients GROUP BY city\nUNION ALL\nSELECT 'gender', gender, COUNT(*) FROM patients GROUP BY gender\nUNION ALL\nSELECT 'insurance_type', insurance_type, COUNT(*) FROM patients GROUP BY insurance_type;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-02": {
+    "sql": "SELECT COUNT(*) AS total_appointment,\n       COUNT(*) FILTER (WHERE status = 'completed') AS completed,\n       COUNT(*) FILTER (WHERE status = 'cancelled') AS cancelled,\n       COUNT(*) FILTER (WHERE status = 'rescheduled') AS rescheduled,\n       COUNT(*) FILTER (WHERE status = 'no_show') AS no_show\nFROM appointments;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-03": {
+    "sql": "SELECT ROUND(100.0 * COUNT(*) FILTER (WHERE status = 'completed') / NULLIF(COUNT(*), 0), 2) AS completion_pct,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE status = 'cancelled') / NULLIF(COUNT(*), 0), 2) AS cancellation_pct,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE status = 'rescheduled') / NULLIF(COUNT(*), 0), 2) AS reschedule_pct,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE status = 'no_show') / NULLIF(COUNT(*), 0), 2) AS no_show_pct\nFROM appointments;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-04": {
+    "sql": "SELECT DATE_TRUNC('month', appt_date)::date AS bulan, COUNT(*) AS total_appointment,\n       COUNT(*) FILTER (WHERE status = 'completed') AS completed_visits\nFROM appointments\nGROUP BY 1 ORDER BY 1;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-05": {
+    "sql": "SELECT DATE_TRUNC('month', appt_date)::date AS bulan, SUM(fee_idr) AS fee_semua_idr,\n       COALESCE(SUM(fee_idr) FILTER (WHERE status = 'completed'), 0) AS fee_completed_idr\nFROM appointments GROUP BY 1 ORDER BY 1;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-06": {
+    "sql": "WITH volume AS (\n  SELECT EXTRACT(ISODOW FROM appt_date)::int AS hari_iso, EXTRACT(HOUR FROM appt_time)::int AS jam,\n         COUNT(*) AS jumlah_appointment\n  FROM appointments GROUP BY 1, 2\n)\nSELECT hari_iso, jam, jumlah_appointment FROM volume\nWHERE jumlah_appointment = (SELECT MAX(jumlah_appointment) FROM volume)\nORDER BY hari_iso, jam;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-07": {
+    "sql": "WITH slots AS (\n  SELECT EXTRACT(ISODOW FROM appt_date)::int AS hari_iso, EXTRACT(HOUR FROM appt_time)::int AS jam,\n         COUNT(*) AS jumlah_appointment, COUNT(*) FILTER (WHERE status = 'no_show') AS absen,\n         COUNT(*) FILTER (WHERE status = 'cancelled') AS batal\n  FROM appointments GROUP BY 1, 2\n), metrics AS (\n  SELECT 'no_show' AS metrik, hari_iso, jam, absen AS jumlah_kejadian, jumlah_appointment FROM slots\n  UNION ALL\n  SELECT 'cancelled', hari_iso, jam, batal, jumlah_appointment FROM slots\n), ranked AS (\n  SELECT *, RANK() OVER (PARTITION BY metrik ORDER BY jumlah_kejadian::numeric / jumlah_appointment DESC) AS urutan\n  FROM metrics\n)\nSELECT metrik, hari_iso, jam, jumlah_kejadian, jumlah_appointment,\n       ROUND(100.0 * jumlah_kejadian / jumlah_appointment, 2) AS persentase\nFROM ranked WHERE urutan = 1;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-08": {
+    "sql": "SELECT payment_method, status, COUNT(*) AS jumlah_appointment,\n       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY payment_method), 2) AS persentase\nFROM appointments GROUP BY payment_method, status;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-09": {
+    "sql": "SELECT p.city, COUNT(*) AS total_appointment, COUNT(DISTINCT a.patient_id) AS pasien_unik,\n       COUNT(*) FILTER (WHERE a.status = 'completed') AS completed_visits\nFROM appointments a JOIN patients p ON p.patient_id = a.patient_id GROUP BY p.city;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-10": {
+    "sql": "WITH dokter AS (\n  SELECT doctor_id, COUNT(*) AS total_appointment,\n         COUNT(*) FILTER (WHERE status = 'completed') AS completed,\n         COUNT(*) FILTER (WHERE status = 'cancelled') AS cancelled,\n         COUNT(*) FILTER (WHERE status = 'rescheduled') AS rescheduled,\n         COUNT(*) FILTER (WHERE status = 'no_show') AS no_show\n  FROM appointments GROUP BY doctor_id\n)\nSELECT doctor_id, total_appointment, completed, cancelled, rescheduled, no_show\nFROM dokter WHERE total_appointment = (SELECT MAX(total_appointment) FROM dokter);",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-11": {
+    "sql": "WITH volumes AS (\n  SELECT d.specialization, COUNT(*) AS completed_visits\n  FROM appointments a JOIN doctors d ON d.doctor_id = a.doctor_id\n  WHERE a.status = 'completed' GROUP BY d.specialization\n)\nSELECT specialization, completed_visits FROM volumes\nWHERE completed_visits = (SELECT MAX(completed_visits) FROM volumes);",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-12": {
+    "sql": "WITH visits AS (\n  SELECT a.doctor_id, d.specialization, a.fee_idr FROM appointments a\n  JOIN doctors d ON d.doctor_id = a.doctor_id WHERE a.status = 'completed' AND a.fee_idr IS NOT NULL\n), segments AS (\n  SELECT 'doctor_id' AS dimensi, doctor_id AS kategori, COUNT(*) AS jumlah_fee, AVG(fee_idr) AS rata\n  FROM visits GROUP BY doctor_id\n  UNION ALL\n  SELECT 'specialization', specialization, COUNT(*), AVG(fee_idr) FROM visits GROUP BY specialization\n), baseline AS (\n  SELECT AVG(fee_idr) AS klinik FROM visits\n)\nSELECT dimensi, kategori, jumlah_fee, ROUND(rata, 2) AS rata_fee_idr,\n       ROUND(100 * (rata - klinik) / NULLIF(klinik, 0), 2) AS selisih_pct\nFROM segments CROSS JOIN baseline WHERE ABS(rata - klinik) >= 0.10 * klinik;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-13": {
+    "sql": "SELECT complaint, COUNT(*) AS total_appointment, COUNT(*) FILTER (WHERE status = 'completed') AS completed_visits,\n       COUNT(*) FILTER (WHERE status = 'no_show') AS no_show_count\nFROM appointments GROUP BY complaint ORDER BY total_appointment DESC, complaint LIMIT 10;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-14": {
+    "sql": "SELECT EXTRACT(YEAR FROM appt_date)::int AS tahun, MIN(appt_date) AS tanggal_awal, MAX(appt_date) AS tanggal_akhir,\n       COUNT(*) AS total_appointment, COUNT(*) FILTER (WHERE status = 'completed') AS completed_visits,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE status = 'completed') / COUNT(*), 2) AS completion_pct,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE status = 'no_show') / COUNT(*), 2) AS no_show_pct\nFROM appointments WHERE appt_date >= DATE '2023-01-01' AND appt_date < DATE '2025-01-01'\nGROUP BY 1 ORDER BY 1;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-15": {
+    "sql": "WITH city_counts AS (\n  SELECT p.city, COUNT(DISTINCT p.patient_id) AS pasien_terdaftar, COUNT(a.appt_id) AS completed_visits\n  FROM patients p LEFT JOIN appointments a ON a.patient_id = p.patient_id AND a.status = 'completed'\n  GROUP BY p.city\n)\nSELECT city, pasien_terdaftar, completed_visits,\n       DENSE_RANK() OVER (ORDER BY pasien_terdaftar DESC) AS peringkat_pasien,\n       DENSE_RANK() OVER (ORDER BY completed_visits DESC) AS peringkat_kunjungan\nFROM city_counts;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-16": {
+    "sql": "SELECT insurance_type, COUNT(*) AS jumlah_pasien,\n       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS persentase\nFROM patients GROUP BY insurance_type;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-17": {
+    "sql": "WITH usia AS (\n  SELECT gender, 2024 - birth_year AS umur FROM patients\n)\nSELECT gender, CASE WHEN umur IS NULL THEN 'tidak diketahui' WHEN umur < 18 THEN '0-17'\n                    WHEN umur < 35 THEN '18-34' WHEN umur < 55 THEN '35-54' ELSE '55+' END AS kelompok_umur,\n       COUNT(*) AS jumlah_pasien\nFROM usia GROUP BY 1, 2;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-18": {
+    "sql": "WITH frequencies AS (\n  SELECT p.patient_id, COUNT(a.appt_id) AS n FROM patients p\n  LEFT JOIN appointments a ON a.patient_id = p.patient_id GROUP BY p.patient_id\n)\nSELECT COUNT(*) FILTER (WHERE n > 1) AS pasien_berulang, COUNT(*) AS pasien_terdaftar,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE n > 1) / NULLIF(COUNT(*), 0), 2) AS persentase\nFROM frequencies;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-19": {
+    "sql": "SELECT patient_id, COUNT(*) AS completed_visits FROM appointments\nWHERE status = 'completed' GROUP BY patient_id ORDER BY completed_visits DESC, patient_id LIMIT 10;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-20": {
+    "sql": "SELECT DATE_TRUNC('month', a.appt_date)::date AS bulan, COUNT(*) AS completed_visits,\n       COUNT(*) FILTER (WHERE a.appt_date >= p.registration_date\n                        AND DATE_TRUNC('month', a.appt_date) = DATE_TRUNC('month', p.registration_date)) AS baru,\n       COUNT(*) FILTER (WHERE DATE_TRUNC('month', a.appt_date) > DATE_TRUNC('month', p.registration_date)) AS bulan_lanjutan,\n       COUNT(*) FILTER (WHERE a.appt_date < p.registration_date) AS sebelum_registrasi\nFROM appointments a JOIN patients p ON p.patient_id = a.patient_id\nWHERE a.status = 'completed' GROUP BY 1 ORDER BY 1;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-21": {
+    "sql": "SELECT p.insurance_type, p.city, COUNT(DISTINCT p.patient_id) AS pasien_terdaftar,\n       COUNT(a.appt_id) AS completed_visits,\n       ROUND(COUNT(a.appt_id)::numeric / COUNT(DISTINCT p.patient_id), 2) AS kunjungan_per_pasien\nFROM patients p LEFT JOIN appointments a ON a.patient_id = p.patient_id AND a.status = 'completed'\nGROUP BY p.insurance_type, p.city;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-22": {
+    "sql": "WITH frequencies AS (\n  SELECT icd_code, description, COUNT(*) AS jumlah_diagnosis FROM diagnoses GROUP BY icd_code, description\n)\nSELECT icd_code, description, jumlah_diagnosis FROM frequencies\nWHERE jumlah_diagnosis = (SELECT MAX(jumlah_diagnosis) FROM frequencies);",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-23": {
+    "sql": "SELECT severity, COUNT(*) AS jumlah_diagnosis,\n       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS persentase\nFROM diagnoses GROUP BY severity;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-24": {
+    "sql": "WITH counts AS (\n  SELECT icd_code, description, COUNT(*) FILTER (WHERE follow_up_required) AS butuh_follow_up\n  FROM diagnoses GROUP BY icd_code, description\n)\nSELECT icd_code, description, butuh_follow_up FROM counts\nWHERE butuh_follow_up = (SELECT MAX(butuh_follow_up) FROM counts);",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-25": {
+    "sql": "SELECT icd_code, description, severity, COUNT(*) AS jumlah_diagnosis,\n       COUNT(*) FILTER (WHERE follow_up_required) AS butuh_follow_up,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE follow_up_required) / COUNT(*), 2) AS follow_up_pct\nFROM diagnoses GROUP BY icd_code, description, severity;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-26": {
+    "sql": "SELECT d.specialization, g.icd_code, COUNT(*) AS jumlah_diagnosis,\n       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY d.specialization), 2) AS persentase\nFROM diagnoses g JOIN appointments a ON a.appt_id = g.appt_id\nJOIN doctors d ON d.doctor_id = a.doctor_id GROUP BY d.specialization, g.icd_code;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-27": {
+    "sql": "WITH top_codes AS (\n  SELECT icd_code FROM diagnoses GROUP BY icd_code ORDER BY COUNT(*) DESC, icd_code LIMIT 3\n), months AS (\n  SELECT DISTINCT DATE_TRUNC('month', appt_date)::date AS bulan FROM appointments\n), counts AS (\n  SELECT DATE_TRUNC('month', a.appt_date)::date AS bulan, g.icd_code, COUNT(*) AS n\n  FROM diagnoses g JOIN appointments a ON a.appt_id = g.appt_id GROUP BY 1, 2\n)\nSELECT m.bulan, t.icd_code, COALESCE(c.n, 0) AS jumlah_diagnosis\nFROM months m CROSS JOIN top_codes t\nLEFT JOIN counts c ON c.bulan = m.bulan AND c.icd_code = t.icd_code ORDER BY m.bulan, t.icd_code;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-28": {
+    "sql": "WITH status_counts AS (\n  SELECT g.icd_code, a.status, COUNT(DISTINCT a.appt_id) AS jumlah_appointment\n  FROM diagnoses g JOIN appointments a ON a.appt_id = g.appt_id GROUP BY g.icd_code, a.status\n)\nSELECT icd_code, status, jumlah_appointment,\n       ROUND(100.0 * jumlah_appointment / SUM(jumlah_appointment) OVER (PARTITION BY icd_code), 2) AS persentase\nFROM status_counts;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-29": {
+    "sql": "SELECT medicine_name, COUNT(*) AS prescription_rows, SUM(quantity) AS total_quantity\nFROM prescriptions\nGROUP BY medicine_name\nORDER BY prescription_rows DESC, total_quantity DESC, medicine_name;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-30": {
+    "sql": "SELECT route, COUNT(*) AS prescription_rows,\n       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS pct_items\nFROM prescriptions\nGROUP BY route\nORDER BY prescription_rows DESC, route;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-31": {
+    "sql": "SELECT route, duration_days, COUNT(*) AS prescription_rows\nFROM prescriptions\nGROUP BY route, duration_days\nORDER BY route, duration_days;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-32": {
+    "sql": "WITH counts AS (\n    SELECT d.icd_code, COUNT(p.rx_id) AS prescription_rows\n    FROM diagnoses AS d\n    LEFT JOIN prescriptions AS p ON p.diagnosis_id = d.diagnosis_id\n    GROUP BY d.icd_code\n)\nSELECT icd_code, prescription_rows\nFROM counts\nWHERE prescription_rows = (SELECT MAX(prescription_rows) FROM counts)\nORDER BY icd_code;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-33": {
+    "sql": "WITH by_diagnosis AS (\n    SELECT d.diagnosis_id, d.appt_id, COUNT(p.rx_id) AS items\n    FROM diagnoses AS d\n    LEFT JOIN prescriptions AS p ON p.diagnosis_id = d.diagnosis_id\n    GROUP BY d.diagnosis_id, d.appt_id\n), by_appointment AS (\n    SELECT a.appt_id, COALESCE(SUM(d.items), 0) AS items\n    FROM appointments AS a\n    LEFT JOIN by_diagnosis AS d ON d.appt_id = a.appt_id\n    GROUP BY a.appt_id\n)\nSELECT (SELECT ROUND(AVG(items), 2) FROM by_diagnosis) AS avg_items_per_diagnosis,\n       (SELECT ROUND(AVG(items), 2) FROM by_appointment) AS avg_items_per_appointment;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-34": {
+    "sql": "WITH bounds AS (\n    SELECT medicine_name,\n           PERCENTILE_CONT(0.25) WITHIN GROUP (ORDER BY quantity) AS q1,\n           PERCENTILE_CONT(0.75) WITHIN GROUP (ORDER BY quantity) AS q3,\n           PERCENTILE_CONT(0.25) WITHIN GROUP (ORDER BY duration_days) AS d1,\n           PERCENTILE_CONT(0.75) WITHIN GROUP (ORDER BY duration_days) AS d3\n    FROM prescriptions\n    GROUP BY medicine_name\n)\nSELECT p.medicine_name,\n       COUNT(*) FILTER (WHERE quantity < q1 - 1.5*(q3-q1) OR quantity > q3 + 1.5*(q3-q1)) AS quantity_outliers,\n       COUNT(*) FILTER (WHERE duration_days < d1 - 1.5*(d3-d1) OR duration_days > d3 + 1.5*(d3-d1)) AS duration_outliers\nFROM prescriptions AS p JOIN bounds AS b ON b.medicine_name = p.medicine_name\nGROUP BY p.medicine_name\nORDER BY p.medicine_name;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-35": {
+    "sql": "SELECT d.severity, d.follow_up_required, COUNT(DISTINCT d.diagnosis_id) AS diagnosis_count,\n       COUNT(p.rx_id) AS prescription_rows,\n       ROUND(COUNT(p.rx_id)::numeric / COUNT(DISTINCT d.diagnosis_id), 2) AS avg_items\nFROM diagnoses AS d\nLEFT JOIN prescriptions AS p ON p.diagnosis_id = d.diagnosis_id\nGROUP BY d.severity, d.follow_up_required\nORDER BY d.severity, d.follow_up_required;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-36": {
+    "sql": "SELECT EXTRACT(YEAR FROM prescribed_date)::int AS year, route, COUNT(*) AS prescription_rows,\n       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (PARTITION BY EXTRACT(YEAR FROM prescribed_date)::int), 2) AS pct_items\nFROM prescriptions\nWHERE prescribed_date IS NOT NULL\nGROUP BY EXTRACT(YEAR FROM prescribed_date)::int, route\nORDER BY year, route;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-37": {
+    "sql": "SELECT specialization,\n       CASE WHEN experience_years IS NULL THEN 'unknown'\n            WHEN experience_years < 5 THEN '0-4'\n            WHEN experience_years < 10 THEN '5-9'\n            WHEN experience_years < 20 THEN '10-19'\n            ELSE '20+' END AS experience_band,\n       COUNT(*) AS doctor_count\nFROM doctors\nGROUP BY specialization, experience_band\nORDER BY specialization, experience_band;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-38": {
+    "sql": "SELECT CASE WHEN d.experience_years < 10 THEN '<10' ELSE '10+' END AS experience_band,\n       COUNT(DISTINCT d.doctor_id) AS doctor_count,\n       ROUND(COUNT(a.appt_id)::numeric / COUNT(DISTINCT d.doctor_id), 2) AS avg_appointments_per_doctor,\n       ROUND(AVG(a.fee_idr) FILTER (WHERE a.status = 'completed'), 2) AS avg_completed_fee\nFROM doctors AS d\nLEFT JOIN appointments AS a ON a.doctor_id = d.doctor_id\nWHERE d.experience_years IS NOT NULL\nGROUP BY experience_band\nORDER BY experience_band;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-39": {
+    "sql": "WITH counts AS (\n    SELECT doctor_id, COUNT(*) AS completed_visits\n    FROM appointments WHERE status = 'completed'\n    GROUP BY doctor_id\n)\nSELECT doctor_id, completed_visits FROM counts\nWHERE completed_visits = (SELECT MAX(completed_visits) FROM counts)\nORDER BY doctor_id;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-40": {
+    "sql": "SELECT dr.specialization, d.icd_code,\n       COUNT(DISTINCT a.patient_id) AS unique_patients,\n       COUNT(DISTINCT d.diagnosis_id) AS diagnosis_count\nFROM appointments AS a\nJOIN doctors AS dr ON dr.doctor_id = a.doctor_id\nJOIN diagnoses AS d ON d.appt_id = a.appt_id\nWHERE a.status = 'completed'\nGROUP BY dr.specialization, d.icd_code\nORDER BY dr.specialization, d.icd_code;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-41": {
+    "sql": "WITH counts AS (\n    SELECT d.doctor_id, COUNT(a.appt_id) AS appointments_count\n    FROM doctors AS d LEFT JOIN appointments AS a ON a.doctor_id = d.doctor_id\n    GROUP BY d.doctor_id\n)\nSELECT doctor_id, appointments_count,\n       ROUND(100.0 * appointments_count / SUM(appointments_count) OVER (), 2) AS share_pct,\n       ROUND(appointments_count - AVG(appointments_count) OVER (), 2) AS difference_from_mean\nFROM counts\nORDER BY appointments_count DESC, doctor_id;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-42": {
+    "sql": "WITH observed AS (\n    SELECT d.doctor_id, d.schedule_days, EXTRACT(ISODOW FROM a.appt_date)::int AS weekday\n    FROM doctors AS d LEFT JOIN appointments AS a ON a.doctor_id = d.doctor_id\n), classified AS (\n    SELECT doctor_id, schedule_days,\n           CASE schedule_days WHEN 'Senin-Jumat' THEN weekday BETWEEN 1 AND 5\n                WHEN 'Senin-Sabtu' THEN weekday BETWEEN 1 AND 6\n                WHEN 'Senin,Rabu,Jumat' THEN weekday IN (1,3,5)\n                WHEN 'Selasa,Kamis,Sabtu' THEN weekday IN (2,4,6) END AS in_schedule\n    FROM observed\n)\nSELECT doctor_id, schedule_days, COUNT(*) FILTER (WHERE in_schedule) AS on_schedule,\n       COUNT(*) FILTER (WHERE NOT in_schedule) AS off_schedule\nFROM classified\nGROUP BY doctor_id, schedule_days\nORDER BY doctor_id;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-43": {
+    "sql": "SELECT SUM(fee_idr) AS total_completed_fee_idr\nFROM appointments WHERE status = 'completed';",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-44": {
+    "sql": "WITH visits AS (\n    SELECT a.doctor_id, d.specialization, p.city, a.payment_method, a.fee_idr\n    FROM appointments AS a\n    JOIN doctors AS d ON d.doctor_id = a.doctor_id\n    JOIN patients AS p ON p.patient_id = a.patient_id\n    WHERE a.status = 'completed'\n), segments AS (\n    SELECT 'doctor_id' AS dimension, doctor_id::text AS segment, fee_idr FROM visits\n    UNION ALL SELECT 'specialization', specialization, fee_idr FROM visits\n    UNION ALL SELECT 'city', city, fee_idr FROM visits\n    UNION ALL SELECT 'payment_method', payment_method, fee_idr FROM visits\n)\nSELECT dimension, segment, COUNT(*) AS completed_visits, SUM(fee_idr) AS total_fee_idr\nFROM segments\nGROUP BY dimension, segment\nORDER BY dimension, segment;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-45": {
+    "sql": "SELECT ROUND(AVG(fee_idr), 2) AS avg_completed_fee_idr\nFROM appointments WHERE status = 'completed';",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-46": {
+    "sql": "SELECT payment_method, COUNT(*) AS visits_with_fee,\n       MIN(fee_idr) AS minimum_fee, ROUND(AVG(fee_idr), 2) AS avg_fee, MAX(fee_idr) AS maximum_fee\nFROM appointments\nWHERE status = 'completed' AND fee_idr IS NOT NULL\nGROUP BY payment_method\nORDER BY payment_method;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-47": {
+    "sql": "SELECT DATE_TRUNC('month', appt_date)::date AS month, SUM(fee_idr) AS total_fee_idr,\n       ROUND(100.0 * SUM(fee_idr) / NULLIF(SUM(SUM(fee_idr)) OVER (), 0), 2) AS contribution_pct\nFROM appointments\nWHERE status = 'completed' AND appt_date IS NOT NULL\nGROUP BY DATE_TRUNC('month', appt_date)::date\nORDER BY month;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-48": {
+    "sql": "WITH segments AS (\n    SELECT d.specialization, COUNT(*) AS completed_visits, AVG(a.fee_idr) AS avg_fee\n    FROM appointments AS a JOIN doctors AS d ON d.doctor_id = a.doctor_id\n    WHERE a.status = 'completed'\n    GROUP BY d.specialization\n)\nSELECT specialization, completed_visits, ROUND(avg_fee, 2) AS avg_fee_idr\nFROM segments\nWHERE completed_visits > (SELECT AVG(completed_visits) FROM segments)\n  AND avg_fee < (SELECT AVG(fee_idr) FROM appointments WHERE status = 'completed')\nORDER BY specialization;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-49": {
+    "sql": "SELECT 'appointments.patient_id' AS relationship, COUNT(*) AS orphan_rows\nFROM appointments AS c LEFT JOIN patients AS p ON p.patient_id = c.patient_id\nWHERE p.patient_id IS NULL\nUNION ALL\nSELECT 'appointments.doctor_id' AS relationship, COUNT(*) AS orphan_rows\nFROM appointments AS c LEFT JOIN doctors AS p ON p.doctor_id = c.doctor_id\nWHERE p.doctor_id IS NULL\nUNION ALL\nSELECT 'diagnoses.appt_id' AS relationship, COUNT(*) AS orphan_rows\nFROM diagnoses AS c LEFT JOIN appointments AS p ON p.appt_id = c.appt_id\nWHERE p.appt_id IS NULL\nUNION ALL\nSELECT 'prescriptions.diagnosis_id' AS relationship, COUNT(*) AS orphan_rows\nFROM prescriptions AS c LEFT JOIN diagnoses AS p ON p.diagnosis_id = c.diagnosis_id\nWHERE p.diagnosis_id IS NULL\nUNION ALL\nSELECT 'prescriptions.patient_id' AS relationship, COUNT(*) AS orphan_rows\nFROM prescriptions AS c LEFT JOIN patients AS p ON p.patient_id = c.patient_id\nWHERE p.patient_id IS NULL\nORDER BY relationship;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-50": {
+    "sql": "SELECT 'patients' AS table_name, COUNT(patient_id) - COUNT(DISTINCT patient_id) AS duplicate_rows FROM patients\nUNION ALL\nSELECT 'doctors' AS table_name, COUNT(doctor_id) - COUNT(DISTINCT doctor_id) AS duplicate_rows FROM doctors\nUNION ALL\nSELECT 'appointments' AS table_name, COUNT(appt_id) - COUNT(DISTINCT appt_id) AS duplicate_rows FROM appointments\nUNION ALL\nSELECT 'diagnoses' AS table_name, COUNT(diagnosis_id) - COUNT(DISTINCT diagnosis_id) AS duplicate_rows FROM diagnoses\nUNION ALL\nSELECT 'prescriptions' AS table_name, COUNT(rx_id) - COUNT(DISTINCT rx_id) AS duplicate_rows FROM prescriptions\nORDER BY table_name;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-51": {
+    "sql": "SELECT 'patients.blood_type' AS field, COUNT(*) AS missing_rows FROM patients\nWHERE NULLIF(TRIM(blood_type), '') IS NULL\nUNION ALL\nSELECT 'patients.insurance_type' AS field, COUNT(*) AS missing_rows FROM patients\nWHERE NULLIF(TRIM(insurance_type), '') IS NULL\nUNION ALL\nSELECT 'doctors.experience_years' AS field, COUNT(*) AS missing_rows FROM doctors\nWHERE experience_years IS NULL\nUNION ALL\nSELECT 'appointments.appt_date' AS field, COUNT(*) AS missing_rows FROM appointments\nWHERE appt_date IS NULL\nUNION ALL\nSELECT 'appointments.fee_idr' AS field, COUNT(*) AS missing_rows FROM appointments\nWHERE fee_idr IS NULL\nUNION ALL\nSELECT 'diagnoses.severity' AS field, COUNT(*) AS missing_rows FROM diagnoses\nWHERE NULLIF(TRIM(severity), '') IS NULL\nUNION ALL\nSELECT 'diagnoses.follow_up_required' AS field, COUNT(*) AS missing_rows FROM diagnoses\nWHERE follow_up_required IS NULL\nUNION ALL\nSELECT 'prescriptions.quantity' AS field, COUNT(*) AS missing_rows FROM prescriptions\nWHERE quantity IS NULL\nUNION ALL\nSELECT 'prescriptions.duration_days' AS field, COUNT(*) AS missing_rows FROM prescriptions\nWHERE duration_days IS NULL\nORDER BY field;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-52": {
+    "sql": "WITH raw_dates AS (\n    SELECT 'appointments.appt_date' AS field, appt_date_raw AS raw_value, appt_date AS parsed FROM appointments\n    UNION ALL SELECT 'prescriptions.prescribed_date', prescribed_date_raw, prescribed_date FROM prescriptions\n    UNION ALL SELECT 'patients.registration_date', registration_date_raw, registration_date FROM patients\n), formats AS (\n    SELECT field, parsed,\n           CASE WHEN NULLIF(TRIM(raw_value), '') IS NULL THEN 'missing'\n                WHEN raw_value ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' THEN 'YYYY-MM-DD'\n                WHEN raw_value ~ '^[0-9]{2}/[0-9]{2}/[0-9]{4}$' THEN 'DD/MM/YYYY'\n                WHEN raw_value ~ '^[0-9]{2}-[0-9]{2}-[0-9]{4}$' THEN 'DD-MM-YYYY'\n                ELSE 'other' END AS raw_format\n    FROM raw_dates\n)\nSELECT field, raw_format, COUNT(*) AS total_rows,\n       COUNT(*) FILTER (WHERE parsed IS NULL) AS unparsed_rows\nFROM formats GROUP BY field, raw_format\nORDER BY field, raw_format;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-53": {
+    "sql": "SELECT 'appointments.fee_idr' AS field, COUNT(*) AS flagged_rows FROM appointments WHERE fee_idr < 0\nUNION ALL\nSELECT 'doctors.consultation_fee_idr' AS field, COUNT(*) AS flagged_rows FROM doctors WHERE consultation_fee_idr < 0\nUNION ALL\nSELECT 'prescriptions.quantity' AS field, COUNT(*) AS flagged_rows FROM prescriptions WHERE quantity <= 0\nUNION ALL\nSELECT 'prescriptions.duration_days' AS field, COUNT(*) AS flagged_rows FROM prescriptions WHERE duration_days <= 0\nUNION ALL\nSELECT 'doctors.experience_years' AS field, COUNT(*) AS flagged_rows FROM doctors WHERE experience_years < 0\nORDER BY field;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-54": {
+    "sql": "WITH timing_groups AS (\n    SELECT CASE WHEN p.prescribed_date IS NULL OR a.appt_date IS NULL THEN 'unknown'\n                WHEN p.prescribed_date < a.appt_date THEN 'before'\n                WHEN p.prescribed_date > a.appt_date THEN 'after'\n                ELSE 'same_day' END AS timing\n    FROM prescriptions AS p\n    LEFT JOIN diagnoses AS d ON d.diagnosis_id = p.diagnosis_id\n    LEFT JOIN appointments AS a ON a.appt_id = d.appt_id\n)\nSELECT timing, COUNT(*) AS prescription_rows FROM timing_groups\nGROUP BY timing ORDER BY timing;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-55": {
+    "sql": "WITH multiple_items AS (\n    SELECT diagnosis_id FROM prescriptions\n    WHERE diagnosis_id IS NOT NULL\n    GROUP BY diagnosis_id HAVING COUNT(*) > 1\n)\nSELECT MIN(appt_date) AS first_appt_date, MAX(appt_date) AS last_appt_date,\n       COUNT(*) FILTER (WHERE status <> 'completed') AS non_completed_appointments,\n       SUM(fee_idr) FILTER (WHERE status <> 'completed') AS non_completed_fee_idr,\n       (SELECT COUNT(*) FROM multiple_items) AS multi_item_diagnoses\nFROM appointments;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-56": {
+    "sql": "SELECT p.insurance_type, COUNT(*) AS total_pasien,\n       COUNT(*) FILTER (WHERE NOT EXISTS (\n         SELECT 1 FROM appointments a WHERE a.patient_id = p.patient_id\n       )) AS tanpa_appointment\nFROM patients p\nGROUP BY p.insurance_type\nORDER BY p.insurance_type;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-57": {
+    "sql": "WITH hari AS (\n  SELECT DISTINCT patient_id, appt_date FROM appointments WHERE status = 'completed'\n), jeda AS (\n  SELECT patient_id, appt_date - LAG(appt_date) OVER (PARTITION BY patient_id ORDER BY appt_date) AS hari\n  FROM hari\n)\nSELECT p.city, COUNT(*) AS jumlah_jeda,\n       ROUND((PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY j.hari))::numeric, 2) AS median_hari\nFROM jeda j JOIN patients p USING (patient_id)\nWHERE j.hari IS NOT NULL GROUP BY p.city ORDER BY p.city;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-58": {
+    "sql": "WITH pertama AS (\n  SELECT patient_id, MIN(appt_date) AS tgl FROM appointments\n  WHERE status = 'completed' GROUP BY patient_id\n), hasil AS (\n  SELECT p.patient_id, EXISTS (\n    SELECT 1 FROM appointments a WHERE a.patient_id = p.patient_id AND a.status = 'completed'\n      AND a.appt_date BETWEEN p.tgl + 1 AND p.tgl + 30\n  ) AS kembali FROM pertama p\n  WHERE p.tgl <= (SELECT MAX(appt_date) - 30 FROM appointments)\n)\nSELECT COUNT(*) AS pasien_eligible, COUNT(*) FILTER (WHERE kembali) AS kembali_30_hari,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE kembali) / NULLIF(COUNT(*), 0), 2) AS persen_kembali\nFROM hasil;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-59": {
+    "sql": "WITH per_pasien AS (\n  SELECT patient_id, COUNT(DISTINCT doctor_id) AS dokter FROM appointments\n  WHERE status = 'completed' GROUP BY patient_id HAVING COUNT(*) >= 2\n)\nSELECT COUNT(*) AS pasien_berulang, COUNT(*) FILTER (WHERE dokter = 1) AS satu_dokter,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE dokter = 1) / NULLIF(COUNT(*), 0), 2) AS persen_satu_dokter\nFROM per_pasien;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-60": {
+    "sql": "WITH aktif AS (\n  SELECT DISTINCT patient_id, DATE_TRUNC('month', appt_date)::date AS bulan\n  FROM appointments WHERE status = 'completed'\n), kohort AS (\n  SELECT patient_id, MIN(bulan) AS bulan FROM aktif GROUP BY patient_id\n)\nSELECT k.bulan AS bulan_kohort, COUNT(*) AS jumlah_pasien, COUNT(a.patient_id) AS kembali_bulan_berikut\nFROM kohort k LEFT JOIN aktif a ON a.patient_id = k.patient_id AND a.bulan = k.bulan + INTERVAL '1 month'\nWHERE (k.bulan + INTERVAL '2 months' - INTERVAL '1 day')::date <= (SELECT MAX(appt_date) FROM appointments)\nGROUP BY k.bulan ORDER BY k.bulan;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-61": {
+    "sql": "WITH cakupan AS (\n  SELECT a.patient_id, COUNT(DISTINCT d.specialization) AS jumlah_spesialisasi\n  FROM appointments a JOIN doctors d USING (doctor_id)\n  WHERE a.status = 'completed' GROUP BY a.patient_id\n)\nSELECT jumlah_spesialisasi, COUNT(*) AS jumlah_pasien\nFROM cakupan GROUP BY jumlah_spesialisasi ORDER BY jumlah_spesialisasi;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-62": {
+    "sql": "SELECT d.specialization,\n       COUNT(*) FILTER (WHERE a.fee_idr < d.consultation_fee_idr) AS di_bawah,\n       COUNT(*) FILTER (WHERE a.fee_idr = d.consultation_fee_idr) AS sama,\n       COUNT(*) FILTER (WHERE a.fee_idr > d.consultation_fee_idr) AS di_atas\nFROM appointments a JOIN doctors d USING (doctor_id)\nWHERE a.status = 'completed' AND a.fee_idr IS NOT NULL AND d.consultation_fee_idr IS NOT NULL\nGROUP BY d.specialization ORDER BY d.specialization;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-63": {
+    "sql": "WITH ganda AS (\n  SELECT doctor_id, appt_date, appt_time, COUNT(*) AS jumlah\n  FROM appointments WHERE appt_date IS NOT NULL AND appt_time IS NOT NULL\n  GROUP BY doctor_id, appt_date, appt_time HAVING COUNT(*) > 1\n)\nSELECT d.doctor_id, COUNT(g.doctor_id) AS slot_ganda, COALESCE(SUM(g.jumlah), 0) AS appointment_di_slot_ganda\nFROM doctors d LEFT JOIN ganda g USING (doctor_id)\nGROUP BY d.doctor_id ORDER BY d.doctor_id;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-64": {
+    "sql": "WITH batas AS (\n  SELECT MIN(appt_date) AS awal, MAX(appt_date) AS akhir FROM appointments\n), kalender AS (\n  SELECT awal + i::integer AS tgl FROM batas CROSS JOIN LATERAL generate_series(0, akhir - awal) AS s(i)\n), aktif AS (\n  SELECT DISTINCT appt_date FROM appointments\n)\nSELECT DATE_TRUNC('month', k.tgl)::date AS bulan, COUNT(*) AS hari_teramati,\n       COUNT(*) FILTER (WHERE a.appt_date IS NULL) AS hari_tanpa_appointment\nFROM kalender k LEFT JOIN aktif a ON a.appt_date = k.tgl\nGROUP BY 1 ORDER BY 1;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-65": {
+    "sql": "WITH batas AS (SELECT MAX(appt_date) AS akhir FROM appointments),\nkalender AS (SELECT akhir - i::integer AS tanggal FROM batas CROSS JOIN generate_series(0, 33) AS s(i)),\nharian AS (\n  SELECT k.tanggal, COUNT(a.appt_id) AS jumlah_harian FROM kalender k\n  LEFT JOIN appointments a ON a.appt_date = k.tanggal GROUP BY k.tanggal\n), hasil AS (\n  SELECT tanggal, jumlah_harian, SUM(jumlah_harian) OVER (\n    ORDER BY tanggal ROWS BETWEEN 6 PRECEDING AND CURRENT ROW\n  ) AS jumlah_7_hari FROM harian\n)\nSELECT tanggal, jumlah_harian, jumlah_7_hari FROM hasil\nWHERE tanggal >= (SELECT akhir - 27 FROM batas) ORDER BY tanggal;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-66": {
+    "sql": "WITH item AS (\n  SELECT DISTINCT diagnosis_id, medicine_name FROM prescriptions\n  WHERE medicine_name IS NOT NULL AND medicine_name <> ''\n)\nSELECT x.medicine_name AS obat_a, y.medicine_name AS obat_b, COUNT(*) AS jumlah_diagnosis\nFROM item x JOIN item y ON x.diagnosis_id = y.diagnosis_id AND x.medicine_name < y.medicine_name\nGROUP BY x.medicine_name, y.medicine_name ORDER BY jumlah_diagnosis DESC, obat_a, obat_b LIMIT 10;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-67": {
+    "sql": "SELECT COUNT(*) AS item_diperiksa,\n       COUNT(*) FILTER (WHERE r.patient_id IS DISTINCT FROM a.patient_id) AS pasien_berbeda\nFROM prescriptions r JOIN diagnoses d USING (diagnosis_id)\nJOIN appointments a ON a.appt_id = d.appt_id;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-68": {
+    "sql": "WITH eligible AS (\n  SELECT a.appt_id, EXISTS (\n    SELECT 1 FROM appointments b WHERE b.patient_id = a.patient_id AND b.status = 'completed'\n      AND b.appt_date BETWEEN a.appt_date + 1 AND a.appt_date + 60\n  ) AS kembali\n  FROM appointments a WHERE a.status = 'completed'\n    AND a.appt_date <= (SELECT MAX(appt_date) - 60 FROM appointments)\n    AND EXISTS (SELECT 1 FROM diagnoses d WHERE d.appt_id = a.appt_id AND d.follow_up_required IS TRUE)\n)\nSELECT COUNT(*) AS kunjungan_eligible, COUNT(*) FILTER (WHERE kembali) AS kembali_60_hari,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE kembali) / NULLIF(COUNT(*), 0), 2) AS persen_kembali\nFROM eligible;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-69": {
+    "sql": "WITH urutan AS (\n  SELECT status AS status_awal,\n         LEAD(status) OVER (PARTITION BY patient_id ORDER BY appt_date, appt_time, appt_id) AS status_berikut\n  FROM appointments\n)\nSELECT status_awal, status_berikut, COUNT(*) AS jumlah_transisi FROM urutan\nWHERE status_berikut IS NOT NULL GROUP BY status_awal, status_berikut ORDER BY status_awal, status_berikut;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-70": {
+    "sql": "WITH per_kunjungan AS (\n  SELECT a.appt_id, COUNT(DISTINCT NULLIF(r.medicine_name, '')) AS jumlah_obat\n  FROM appointments a LEFT JOIN diagnoses d USING (appt_id)\n  LEFT JOIN prescriptions r USING (diagnosis_id)\n  WHERE a.status = 'completed' GROUP BY a.appt_id\n)\nSELECT jumlah_obat, COUNT(*) AS jumlah_kunjungan FROM per_kunjungan\nGROUP BY jumlah_obat ORDER BY jumlah_obat;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-71": {
+    "sql": "SELECT DATE_TRUNC('month', a.appt_date)::date AS bulan, COUNT(DISTINCT a.appt_id) AS kunjungan_selesai,\n       COUNT(DISTINCT a.appt_id) FILTER (WHERE d.diagnosis_id IS NOT NULL) AS dengan_diagnosis,\n       COUNT(DISTINCT a.appt_id) FILTER (WHERE r.rx_id IS NOT NULL) AS dengan_resep\nFROM appointments a LEFT JOIN diagnoses d USING (appt_id) LEFT JOIN prescriptions r USING (diagnosis_id)\nWHERE a.status = 'completed' GROUP BY 1 ORDER BY 1;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-72": {
+    "sql": "WITH per_hari AS (\n  SELECT patient_id, appt_date, COUNT(DISTINCT doctor_id) AS dokter\n  FROM appointments WHERE status = 'completed' GROUP BY patient_id, appt_date\n)\nSELECT COUNT(*) AS total_hari_pasien, COUNT(*) FILTER (WHERE dokter > 1) AS hari_pasien_lintas_dokter\nFROM per_hari;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-73": {
+    "sql": "WITH per_spesialisasi AS (\n  SELECT d.specialization, COUNT(*) AS total_appointment,\n         COUNT(*) FILTER (WHERE EXTRACT(ISODOW FROM a.appt_date) IN (6, 7)) AS akhir_pekan\n  FROM appointments a JOIN doctors d USING (doctor_id) GROUP BY d.specialization\n)\nSELECT specialization, total_appointment, akhir_pekan,\n       ROUND(100.0 * akhir_pekan / NULLIF(total_appointment, 0), 2) AS persen_akhir_pekan\nFROM per_spesialisasi ORDER BY specialization;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-74": {
+    "sql": "WITH aktif AS (\n  SELECT patient_id, BOOL_OR(EXTRACT(YEAR FROM appt_date) = 2023) AS tahun_2023,\n         BOOL_OR(EXTRACT(YEAR FROM appt_date) = 2024) AS tahun_2024\n  FROM appointments WHERE status = 'completed'\n    AND appt_date >= DATE '2023-01-01' AND appt_date < DATE '2025-01-01' GROUP BY patient_id\n)\nSELECT COUNT(*) FILTER (WHERE tahun_2023) AS aktif_2023,\n       COUNT(*) FILTER (WHERE tahun_2024) AS aktif_2024,\n       COUNT(*) FILTER (WHERE tahun_2023 AND tahun_2024) AS aktif_kedua_tahun\nFROM aktif;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  },
+  "KM-75": {
+    "sql": "WITH bulanan AS (\n  SELECT DATE_TRUNC('month', appt_date)::date AS bulan, doctor_id, COUNT(*) AS kunjungan\n  FROM appointments WHERE status = 'completed' GROUP BY 1, doctor_id\n), peringkat AS (\n  SELECT *, ROW_NUMBER() OVER (PARTITION BY bulan ORDER BY kunjungan DESC, doctor_id) AS urut,\n         SUM(kunjungan) OVER (PARTITION BY bulan) AS total FROM bulanan\n)\nSELECT bulan, doctor_id, kunjungan, ROUND(100.0 * kunjungan / NULLIF(total, 0), 2) AS persen_bulanan\nFROM peringkat WHERE urut = 1 ORDER BY bulan;",
+    "policy": {
+      "compare_column_names": true,
+      "order_matters": false
+    }
+  }
+}
