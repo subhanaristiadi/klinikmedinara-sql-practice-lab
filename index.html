@@ -30,7 +30,7 @@
 </main></div>
 <script>
 const $=id=>document.getElementById(id);
-const API_BASE = "https://klinikmedinara-sql-practice-lab.onrender.com";
+const API_BASE = "https://klinikmedinara-sql-lab-api.onrender.com";
 let exercises=[], currentId=null, progress=loadProgress(), lastSqlById={};
 function loadProgress(){try{return JSON.parse(localStorage.getItem("klinikmedinara-lab-progress-v1")||"{}")}catch{return {}}}
 function persist(){localStorage.setItem("klinikmedinara-lab-progress-v1",JSON.stringify(progress));renderProgress();renderList()}
